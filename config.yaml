@@ -1,0 +1,109 @@
+project:
+  target_repo_path: "."
+  language: "python"
+  ignore_patterns:
+    - "**/venv/**"
+    - "**/.venv/**"
+    - "**/node_modules/**"
+    - "**/migrations/**"
+    - "**/data/**"
+    - "**/__pycache__/**"
+    - "**/.git/**"
+  # NOTE: tests are NOT ignored — indexed with lower weight, see chunking.artifact_types
+
+chunking:
+  include_docstring: true
+  include_signature: true
+  include_decorators: true
+  include_parent_context: true
+  max_chunk_tokens: 512            # soft ceiling — only splits oversized nodes, never a fixed window
+  artifact_types:
+    source: {retrieval_weight: 1.0}
+    test:   {retrieval_weight: 0.6}
+    config: {retrieval_weight: 0.4}
+    docs:   {retrieval_weight: 0.4}
+
+embedding:
+  provider: "jina_local"           # options: colbert_local | jina_local | voyage
+  colbert_local:
+    model: "colbert-ir/colbertv2.0"
+    dimensions: 128                # colbert multivector dimensionality
+  jina_local:
+    model: "jinaai/jina-embeddings-v2-base-code"
+    device: "cuda"                  # set "cuda" if available
+    dimensions: 768
+  voyage:
+    model: "voyage-code-3"
+    api_key_env: "VOYAGE_API_KEY"  # free tier: 200M tokens
+    dimensions: 1024
+
+vector_store:
+  provider: "qdrant_local"
+  path: "./data/qdrant"
+  collection_name: "code_chunks"
+
+graph_db:
+  provider: "neo4j"
+  uri: "bolt://localhost:7687"
+  user_env: "NEO4J_USER"
+  password_env: "NEO4J_PASSWORD"
+
+llm:
+  router:
+    strategy: "llm"                 # options: llm | heuristic
+    provider: "ollama"
+    model: "qwen2.5-coder:1.5b"
+    base_url: "http://localhost:11434"
+  generation:
+    provider: "ollama"              # options: ollama | gemini | groq | openrouter
+    model: "qwen2.5-coder:7b"
+    base_url: "http://localhost:11434"
+    max_tokens: 2048
+    temperature: 0.1
+    # gemini: {model: "gemini-2.5-flash", api_key_env: "GEMINI_API_KEY"}
+    # groq: {model: "llama-3.3-70b-versatile", api_key_env: "GROQ_API_KEY"}
+    # openrouter: {model: "qwen/qwen3-coder:free", api_key_env: "OPENROUTER_API_KEY"}
+
+retrieval:
+  # plug-and-play: toggle any method on/off, run ablation combos via eval/run_eval.py
+  lexical:
+    enabled: true
+  semantic:
+    enabled: true
+    top_k: 30
+  structural:
+    enabled: true
+    max_hops: 2                     # bounded 1-2, never unbounded traversal
+  router:
+    min_confidence_threshold: 0.3    # a strategy only runs if enabled AND weight >= this
+  fusion:
+    method: "rrf"
+    rrf_k: 60
+  reranker:
+    enabled: true                   # test true/false via eval, keep only if it measurably helps
+    model: "BAAI/bge-reranker-base"
+    top_n_in: 30
+    top_n_out: 25
+
+context_assembly:
+  token_budget: 3000
+  hierarchy_aware: true              # groups by file -> class -> function via CONTAINS edges
+  include_tests: false
+  test_priority: "after_source"
+
+generation:
+  require_structured_evidence: true  # forces JSON evidence format, §15
+
+logging:
+  mode: "metadata"                   # options: metadata | full
+  prompts_log_path: "./data/logs/prompts.jsonl"
+  log_level: "INFO"
+
+eval:
+  golden_set_path: "./eval/golden_set.jsonl"
+  ablation_combos:                    # run_eval.py loops these, no code changes needed
+    - {lexical: true,  semantic: false, structural: false, reranker: false}
+    - {lexical: false, semantic: true,  structural: false, reranker: false}
+    - {lexical: true,  semantic: true,  structural: false, reranker: false}
+    - {lexical: true,  semantic: true,  structural: true,  reranker: false}
+    - {lexical: true,  semantic: true,  structural: true,  reranker: true}

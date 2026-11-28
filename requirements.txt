@@ -1,0 +1,29 @@
+# Core
+pyyaml>=6.0
+python-dotenv>=1.0
+
+# Parsing
+tree-sitter>=0.23.0
+tree-sitter-python>=0.23.0
+
+# Embeddings
+# jina_local: requires llama-cpp-python (or similar GGUF loader)
+sentence-transformers>=3.0.0
+
+# Vector Store
+qdrant-client>=1.12.0
+
+# Graph DB
+neo4j>=5.0
+
+# LLM clients
+httpx>=0.27.0
+
+# Reranker (optional, uses sentence-transformers above)
+
+# Eval
+requests>=2.31.0
+
+# Testing
+pytest>=8.0
+pytest-mock>=3.12

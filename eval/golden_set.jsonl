@@ -1,0 +1,5 @@
+{"query": "What does the validate_input function do?", "expected_file": "validators.py", "expected_symbol": "validate_input", "query_type": "lexical", "difficulty": "easy"}
+{"query": "How does the authentication flow work?", "expected_file": "auth.py", "expected_symbol": "authenticate", "query_type": "semantic", "difficulty": "medium"}
+{"query": "Who calls the parse_request function?", "expected_file": "handlers.py", "expected_symbol": "parse_request", "query_type": "structural", "difficulty": "medium"}
+{"query": "What would break if I change the database connection logic?", "expected_file": "db.py", "expected_symbol": "connect", "query_type": "structural", "difficulty": "hard"}
+{"query": "Explain the error handling in the API layer", "expected_file": "api.py", "expected_symbol": "handle_error", "query_type": "semantic", "difficulty": "medium"}
