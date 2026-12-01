@@ -1,722 +1,337 @@
-# Code-RAG: Code-Aware Retrieval-Augmented Generation
-
-> A production-grade RAG system built specifically for software repositories. It combines **lexical**, **semantic**, and **structural graph retrieval** to answer questions about Python codebases with deterministic, hallucination-free citations.
-
-
-## The Problem This Solves
-
-Traditional RAG systems fail on source code in three fundamental ways:
-
-1. **Semantic Fragmentation** — Fixed-size token windows arbitrarily slice functions mid-body, breaking variable scope and separating method definitions from their class context.
-2. **Topological Blindness** — Pure vector similarity cannot answer structural questions like *"Who calls `validate_input`?"*, *"What inherits from `BaseService`?"*, or *"What is the blast radius if I change `connect_db`?"*.
-3. **Symbol Ambiguity & Hallucination** — Embedding models routinely map identically-named functions to adjacent vector space, producing false-positive retrievals. LLMs then hallucinate file paths and line numbers that don't exist.
-
-**Code-RAG** solves all three:
-
-- **AST-aware chunking** — Tree-sitter walks the concrete syntax tree directly, preserving function boundaries, decorators, class context, and docstrings.
-- **Tri-channel hybrid retrieval** — Lexical (symbol table), Semantic (dense vector), and Structural (Neo4j graph traversal) retrievers run in parallel and are fused with Reciprocal Rank Fusion.
-- **Programmatic 4-point citation validation** — Every generated citation is verified: file exists, symbol exists, line range is valid, and the chunk was actually retrieved (not hallucinated).
+<p align="center">
+  <h1 align="center">🔍 Code-RAG: Hybrid Retrieval for Codebase Question Answering</h1>
+  <p align="center">
+    <em>AST-aware chunking, Neo4j call-graph traversal, and 4-point citation verification — 100% local by default</em>
+  </p>
+  <p align="center">
+    <a href="#benchmark-results"><img alt="MRR" src="https://img.shields.io/badge/MRR-%3E_0.91-brightgreen?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="Hit@5" src="https://img.shields.io/badge/Hit%405-96--98%25-blue?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="OOD Rejection" src="https://img.shields.io/badge/OOD_Rejection-100%25-green?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="Citation Accuracy" src="https://img.shields.io/badge/Citation_Accuracy-100%25-brightgreen?style=flat-square"/></a>
+    <a href="#testing--evaluation"><img alt="Tests" src="https://img.shields.io/badge/Tests-251_passed-blue?style=flat-square"/></a>
+  </p>
+</p>
 
 ---
 
-## Features
+A code-aware **Retrieval-Augmented Generation** system built for Python repositories, designed around three core goals:
 
-| Feature | Description |
-|---|---|
-| **Tree-sitter AST Parsing** | Direct C-binding AST walk — no query DSL. Extracts functions, classes, methods, decorators, signatures, docstrings, call sites, imports, variables |
-| **Tri-Channel Hybrid Retrieval** | Lexical (symbol table lookup), Semantic (Qdrant dense vector search), Structural (Neo4j Cypher graph traversal) — independently togglable |
-| **5-Level Symbol Resolution** | Exact qualified → Exact simple → Ambiguous (2–3) → Noisy (4+) → None. Confidence-tiered lookup with disambiguation |
-| **Two-Pass Ingestion Pipeline** | Pass 1: builds all symbol definitions + hierarchy. Pass 2: resolves all call sites against the complete symbol table |
-| **Intelligent Query Routing** | LLM router (Qwen Coder 1.5B via Ollama) or fast heuristic router emits per-strategy confidence weights `[0.0, 1.0]` |
-| **Directional Graph Traversal** | Router emits `structural_direction`: `incoming` (callers), `outgoing` (callees), or `both` — controls Neo4j hop direction |
-| **Reciprocal Rank Fusion** | Mathematically combines 1, 2, or 3 ranked result lists — zero extra cost, always on |
-| **Optional Neural Reranker** | Local cross-encoder (`BAAI/bge-reranker-base` or `ms-marco-MiniLM-L-6-v2`) re-scores the top-N fused candidates |
-| **Hierarchy-Aware Context Assembly** | Groups chunks `file → class → function` via Neo4j `CONTAINS` edges; enforces a hard token budget; never truncates mid-function |
-| **Structured Evidence Generation** | Forces the LLM to respond with `{answer, evidence: [{file, symbol, lines}]}` — no free-text citations |
-| **JSON Fallback Robustness** | If the LLM fails to produce valid JSON, falls back gracefully to `{answer: raw_text, evidence: []}` instead of crashing |
-| **OOD Rejection** | LLM is instructed: if context doesn't contain enough to answer, emit `"Not found in the indexed codebase"` — never guess |
-| **Programmatic 4-Point Citation Validation** | `file_ok` + `symbol_ok` + `lines_ok` + `retrieved_ok` — deterministic hallucination detection |
-| **Incremental Indexing** | SHA-256 file hashing skips unchanged files on re-index |
-| **Config File Indexing** | Chunks `.yaml`, `.json`, `.toml`, `.ini`, `.env` files as searchable sections |
-| **Variable & Constant Tracking** | Extracts module/class-level variables; traces `READS`/`WRITES` edges in the graph for blast-radius analysis |
-| **Interactive Multi-Turn Chat** | `cli.py chat` REPL with rolling 3-turn history; previous turn is injected as context into each new query |
-| **Artifact-Weighted Retrieval** | Test/config/docs chunks are indexed but down-weighted and excluded from final context by default |
-| **Zero paid APIs required** | Fully local by default (Ollama + Qdrant embedded + Neo4j Desktop) |
-| **Zero Docker required** | All services run natively |
+1. **Respect syntax boundaries** — Tree-sitter AST parsing keeps functions, methods, signatures, decorators, and enclosing class context intact instead of slicing code mid-body.
+2. **Reason over repository structure** — A two-pass ingestion pipeline resolves cross-file calls and variable flows into a Neo4j graph alongside dense vector embeddings in embedded Qdrant.
+3. **Eliminate hallucinated citations** — Structured JSON generation paired with programmatic 4-point validation verifies every cited file, symbol, and line range against actually retrieved chunks.
+
+The result: a local-first pipeline (Ollama + Qdrant + optional Neo4j) that achieves **> 0.91 MRR**, **96–98% Hit@5**, **100% OOD rejection**, and **100% citation verification accuracy** across 100- and 200-query benchmark suites.
 
 ---
 
-## Tech Stack
+## Table of Contents
 
-| Layer | Default | Alternatives |
-|---|---|---|
-| **Language Runtime** | Python ≥ 3.10 | Tested on 3.12 |
-| **AST Parsing** | `tree-sitter` + `tree-sitter-python` ≥ 0.23 | — |
-| **Code Embedding** | `jinaai/jina-embeddings-v2-base-code` (768-dim, local via `sentence-transformers`) | `colbert-ir/colbertv2.0` (128-dim/token, via `fastembed`), `voyage-code-3` (1024-dim, cloud API) |
-| **Vector Store** | Qdrant (embedded local, `qdrant-client` ≥ 1.12) | — |
-| **Graph Database** | Neo4j Desktop (Bolt driver, `neo4j` ≥ 5.0) | — |
-| **Router LLM** | `qwen2.5-coder:1.5b` via Ollama | Heuristic (no LLM needed) |
-| **Generation LLM** | `qwen2.5-coder:7b` via Ollama | Gemini 2.5 Flash, Groq (Llama 3.3 70B), OpenRouter (Qwen3-Coder free) |
-| **Neural Reranker** | `BAAI/bge-reranker-base` (local, optional) | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
-| **HTTP Client** | `httpx` ≥ 0.27 | — |
-| **Config** | `pyyaml` ≥ 6.0 + `python-dotenv` ≥ 1.0 | — |
-| **Testing** | `pytest` ≥ 8.0 + `pytest-mock` ≥ 3.12 | — |
+- [Architecture](#architecture)
+- [Ingestion & Query Pipeline](#ingestion--query-pipeline)
+  - [Pass 1 — AST Definitions & Indexing](#pass-1--ast-definitions--indexing)
+  - [Pass 2 — Cross-File Call & Data-Flow Resolution](#pass-2--cross-file-call--data-flow-resolution)
+  - [Query-Time Routing & Tri-Channel Retrieval](#query-time-routing--tri-channel-retrieval)
+- [Key Engineering Details](#key-engineering-details)
+- [Benchmark Results](#benchmark-results)
+- [Configuration & Providers](#configuration--providers)
+- [Quickstart](#quickstart)
+- [Testing & Evaluation](#testing--evaluation)
+- [Repository Structure](#repository-structure)
 
 ---
 
-## Quick Start
+## Architecture
 
-### 1. Prerequisites
+```mermaid
+%%{init: {'theme': 'base', 'flowchart': {'nodeSpacing': 35, 'rankSpacing': 45, 'padding': 18}, 'themeVariables': {'fontSize': '16px', 'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#475569', 'lineColor': '#475569'}}}%%
+flowchart TD
+    Q["1. Query + Candidate Extraction\nIdentifier tokenization (snake_case, camelCase, a.b) + file path detection"]
+    R["2. Weighted Router\nqwen2.5-coder:1.5b (or heuristic) · Emits channel weights [0.0–1.0] & graph direction"]
+    C1["3a. Lexical\n5-Level SymbolTable + Quoted Strings"]
+    C2["3b. Semantic\nQdrant Cosine / ColBERT (top_k=30)"]
+    C3["3c. Structural\nNeo4j 1–2 Hop Cypher Traversal"]
+    F["4. RRF Fusion + Neural Reranker\nReciprocal Rank Fusion (k=60) ──▶ BAAI/bge-reranker-base (30 → 25)"]
+    A["5. Hierarchy-Aware Context Assembly\nfile → class → function ordering · Hard token_budget=3000"]
+    G["6. Structured LLM + 4-Point Citation Check\nJSON {answer, evidence} · file_ok · symbol_ok · lines_ok · retrieved_ok"]
 
-| Requirement | Version | Purpose |
-|---|---|---|
-| Python | 3.10+ | Runtime |
-| Neo4j Desktop | 5.x+ | Graph database (GUI installer, no Docker) |
-| Ollama | Latest | Local LLM inference |
+    Q --> R
+    R --> C1 & C2 & C3
+    C1 & C2 & C3 --> F
+    F --> A --> G
 
-### 2. Clone & Install
-
-```bash
-git clone <repo-url> code-rag
-cd code-rag
-
-# Create and activate virtual environment
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# Linux / macOS
-source .venv/bin/activate
-
-pip install -r requirements.txt
+    style Q fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a
+    style R fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a
+    style C1 fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
+    style C2 fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
+    style C3 fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
+    style F fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#0f172a
+    style A fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a
+    style G fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a
 ```
 
-### 3. Configure Environment
-
-```bash
-cp .env.example .env
-# Edit .env — fill in your Neo4j password and any optional cloud API keys
-```
-
-`.env` keys:
-
-```bash
-NEO4J_USER=neo4j
-NEO4J_PASSWORD=your_neo4j_password   # must match what you set in Neo4j Desktop
-
-# Optional cloud APIs (only needed if switching providers)
-VOYAGE_API_KEY=
-GEMINI_API_KEY=
-GROQ_API_KEY=
-OPENROUTER_API_KEY=
-```
-
-### 4. Start Neo4j
-
-1. Download [Neo4j Desktop](https://neo4j.com/download/) — GUI installer, no Docker.
-2. Create a new **Local DBMS**, set a password, and **Start** it.
-3. Default Bolt URL: `bolt://localhost:7687`
-
-### 5. Pull Ollama Models
-
-```bash
-# Router LLM (small, fast — classifies query intent)
-ollama pull qwen2.5-coder:1.5b
-
-# Generation LLM (larger, more capable — produces answers)
-ollama pull qwen2.5-coder:7b
-```
-
-### 6. Index a Repository
-
-```bash
-python cli.py ingest ./path/to/your/python/repo
-```
-
-Output:
-```
-[OK] Ingestion complete:
-  Files indexed:       52
-  Chunks created:      613
-  Symbols registered:  487
-  Qualified names:     612
-```
-
-### 7. Ask Questions
-
-```bash
-python cli.py ask "What does extract_variables do?"
-python cli.py ask "Who calls _batch_run in GraphStore?"
-python cli.py ask "What would break if I change connect_db?"
-python cli.py ask "How does the two-pass ingestion pipeline work?"
-```
-
-Sample output:
-```
-============================================================
-ANSWER:
-============================================================
-The `extract_variables` function walks the AST of a Python file and extracts
-module-level and class-level variable assignments...
-
-EVIDENCE:
-----------------------------------------
-  [1] src/parsing.py :: extract_variables (L312-L348)
-  [2] src/chunker.py :: variable_to_chunk (L201-L220)
-
-Citations valid: True
-  2/2 citations verified
-
-Trace ID: 3f4a1b2c-...
-============================================================
-```
-
-### 8. Interactive Chat
-
-```bash
-python cli.py chat
-# Starts a multi-turn REPL; type 'exit' or 'quit' to end
-```
-
-The chat REPL keeps a rolling 3-turn history. On each new turn, the previous question and first 150 characters of its answer are injected as context into the current query so the LLM can reason across turns.
+| Layer | Default Implementation | Role |
+|:--|:--|:--|
+| **AST Parser** | `tree-sitter` + `tree-sitter-python` | Direct C-binding AST walk for functions, classes, methods, imports, variables, and call sites. |
+| **Symbol Table** | In-memory 3-index dict | Maps `simple_names`, `qualified_names`, and `file_index` for confidence-tiered lexical lookup. |
+| **Vector Store** | Embedded Qdrant (`./data/qdrant`) | Stores chunk embeddings (`jinaai/jina-embeddings-v2-base-code`, 768-dim) for semantic search. |
+| **Graph DB** | Neo4j (`bolt://localhost:7687`) | Stores `CONTAINS`, `INHERITS`, `IMPORTS`, `CALLS`, `READS`, `WRITES` edges. Degrades gracefully if offline. |
+| **Router & Generator** | Ollama (`qwen2.5-coder:1.5b` / `7b`) | Routes queries across channels and generates structured JSON `{answer, evidence}` locally. |
+| **Reranker** | `BAAI/bge-reranker-base` | Optional local cross-encoder re-scoring top fused chunks before context assembly. |
 
 ---
 
-## CLI Reference
+## Ingestion & Query Pipeline
 
-```bash
-python cli.py [--config config.yaml] <command> [options]
+Indexing runs in **two passes** (`src/ingest.py`) because a call in `file_a.py` frequently targets a definition in `file_z.py`. Separating definition extraction from edge resolution ensures every cross-file call resolves against the complete repository symbol table.
 
-Commands:
-  ingest <repo_path>   Index a Python repository
-                         --incremental   Only re-index new/modified files (SHA-256 diff)
+### Pass 1 — AST Definitions & Indexing
 
-  ask <query>          Ask a single question about the indexed codebase
-                         --repo <path>   Override repo path from config.yaml
+> **Goal:** Parse all files, build intact code chunks, register every symbol, and populate vector + hierarchy stores.
 
-  chat                 Start an interactive multi-turn chat session
-                         --repo <path>   Override repo path from config.yaml
-```
+| | |
+|:--|:--|
+| **Inputs** | Python source files (`.py`) and config files (`.yaml`, `.yml`, `.json`, `.toml`, `.ini`, `.env`) |
+| **Outputs** | `CodeChunk` objects, 3-index `SymbolTable`, Qdrant vectors, Neo4j `CONTAINS` / `INHERITS` / `IMPORTS` edges |
+| **Incremental mode** | `--incremental` hashes files with SHA-256 (`data/index_cache.json`) and re-indexes only new or modified files |
 
-**Examples:**
+### Pass 2 — Cross-File Call & Data-Flow Resolution
 
-```bash
-# Full ingest
-python cli.py ingest ./repos/my-project
+> **Goal:** Resolve function calls and variable reads/writes across files against the complete `SymbolTable`.
 
-# Incremental re-index (skips unchanged files by SHA-256 hash)
-python cli.py ingest ./repos/my-project --incremental
+| | |
+|:--|:--|
+| **Call resolution** | Uses local variable type maps (`extract_local_type_map`), exact qualified matches, and disambiguated simple names (`exact`, `inferred`, or `unresolved`) |
+| **Graph edges** | Batched `UNWIND` writes (`500` items/batch) for `CALLS` (`resolution`, `confidence`, `line`), `READS`, and `WRITES` |
+| **Node labels** | `File`, `Module`, `Class`, `Function`, `Method`, `Variable`, `ConfigFile`, `External` |
 
-# Single-shot question
-python cli.py ask "What does validate_token do?"
+### Query-Time Routing & Tri-Channel Retrieval
 
-# Question with a custom config file
-python cli.py ask "Who inherits from BaseService?" --config custom.yaml
+> **Goal:** Select only the retrieval channels relevant to the query, fuse their rankings, and assemble clean prompt context.
 
-# Interactive chat
-python cli.py chat --repo ./repos/my-project
-```
-
----
-
-## How It Works
-
-### Ingestion Pipeline (Two-Pass)
-
-```
-Python Repository
-      │
-      ▼
-Tree-sitter Direct AST Walk  ──── No query DSL, pure node traversal
-      │
-      ├─── Pass 1: Definitions ──── All files first
-      │       ├── Extract functions, classes, methods, variables
-      │       ├── Build CodeChunks  (signature + docstring + code + decorators)
-      │       ├── Register in SymbolTable (3 indices: simple, qualified, file)
-      │       ├── Build Neo4j graph: CONTAINS + INHERITS edges (no resolution yet)
-      │       └── Batch embed all chunks → Qdrant (once, at ingest time)
-      │
-      └─── Pass 2: Call Sites ──── Against the complete symbol table
-              ├── Extract call sites from each file
-              ├── Resolve each call: exact → inferred → unresolved
-              └── Add CALLS edges to Neo4j (with resolution + confidence)
-```
-
-**Why two passes?** A call in `file_a.py` may target a function defined in `file_z.py`. By completing all definitions in Pass 1, Pass 2 can resolve cross-file calls against a complete symbol table — making all `CALLS` edges accurate regardless of file order.
+| Channel | Trigger Condition | What It Retrieves |
+|:--|:--|:--|
+| **Lexical** | `enabled` & `weight >= 0.3` | Exact/ambiguous `SymbolTable` matches (`1.0` / `0.7`) and quoted-string hits (`0.9`). |
+| **Semantic** | `enabled` & `weight >= 0.3` | Top-`k` (`30`) Qdrant matches using contextualized embeddings, optionally filtered by detected file path. |
+| **Structural** | `enabled` & `weight >= 0.3` | Bounded 1–2 hop Neo4j traversals (`incoming`, `outgoing`, or `both`) for callers (`0.8`), callees (`0.7`), or variable flows (`0.85`). |
 
 ---
 
-### Query Pipeline (Nine Steps)
+## Key Engineering Details
 
-```
-User Query
-    │
-    ▼
-1. Candidate Extraction   ─── Symbol table lookup + file path detection + regex tokenization
-    │
-    ▼
-2. Router                 ─── LLM (qwen2.5-coder:1.5b) or heuristic
-                              emits weights: {lexical, semantic, structural}
-                              + structural_direction: incoming | outgoing | both
-                              + target_symbol: the specific symbol to resolve
-    │
-    ▼
-3. Retrieval (parallel)   ─── Only channels where config.enabled AND weight ≥ threshold
-    ├── Lexical            ─── Direct symbol table lookup (score: exact=1.0, ambiguous=0.7)
-    ├── Semantic           ─── embed_query() → Qdrant top-k vector search
-    └── Structural         ─── Neo4j Cypher traversal (direction + 1–2 hops, bounded)
-    │
-    ▼
-4. Reciprocal Rank Fusion  ─── score(chunk) += 1 / (k + rank + 1), k=60, always on
-    │
-    ▼
-5. Neural Reranker          ─── Optional cross-encoder re-scores top-N (configurable)
-    │
-    ▼
-6. Context Assembly         ─── Hierarchy-aware: file → class → function
-                               Token budget enforced; never truncates mid-function
-                               Tests excluded by default (include_tests: false)
-    │
-    ▼
-7. Generation               ─── System prompt forces JSON: {answer, evidence: [{file, symbol, lines}]}
-                               Graceful fallback on JSON parse failure
-                               OOD: LLM emits "Not found in the indexed codebase" if context is insufficient
-    │
-    ▼
-8. Citation Validation      ─── 4 boolean checks per citation:
-                               file_ok + symbol_ok + lines_ok + retrieved_ok
-    │
-    ▼
-9. JSONL Logging            ─── Writes trace to data/logs/prompts.jsonl
-    │                          Includes: trace_id, query, router weights, active strategies,
-    │                          retrieved chunk IDs, citation check, response, latency_ms
-    ▼
-Answer + Verified Evidence Citations + Trace ID
-```
+### 1. Soft-Ceiling AST Chunking & Artifact Weighting
+
+Rather than enforcing fixed-size token windows, [`src/chunker.py`](src/chunker.py) applies a **512-token soft ceiling**: functions and methods always stay whole, while only oversized classes split into per-method chunks that retain parent class context. Every chunk carries an `artifact_type` weight (`source`: `1.0`, `test`: `0.6`, `config`: `0.4`, `docs`: `0.4`), and tests are excluded from prompt context by default (`include_tests: false`) unless needed.
+
+### 2. 5-Level Symbol Resolution
+
+To prevent high-frequency method names (`__init__`, `run`, `get`) from flooding lexical results, [`src/symbol_table.py`](src/symbol_table.py) resolves symbols in five confidence tiers:
+
+| Level | Match Condition | Confidence | Behavior |
+|:--:|:--|:--:|:--|
+| 1 | Exact `qualified_name` or unique `.Class.method` suffix | `exact` | Returns the single matching chunk |
+| 2 | Unique `simple_name` across the repository | `exact` | Returns the single matching chunk |
+| 3 | `simple_name` with 2–3 candidates | `ambiguous` | Returns candidates; Pass-2 disambiguation scores `0.8` (same class), `0.6` (same file), `0.4` (other) |
+| 4 | `simple_name` with 4+ candidates | `noisy` | Skipped in lexical lookup to avoid false positives |
+| 5 | No match | `None` | Defers to semantic search |
+
+### 3. Reciprocal Rank Fusion & Cross-Encoder Reranking
+
+Active retrieval lists are combined without extra model calls using Reciprocal Rank Fusion ([`src/retrieval/fusion.py`](src/retrieval/fusion.py)):
+
+$$\text{score}(d) = \sum_{r \in R} \frac{1}{k + \text{rank}_r(d) + 1}, \quad k = 60$$
+
+When `retrieval.reranker.enabled` is `true`, a local cross-encoder (`BAAI/bge-reranker-base`) re-scores the top `30` fused candidates down to `25` before context assembly.
+
+### 4. Hierarchy-Aware Context Assembly
+
+[`src/retrieval/context_assembler.py`](src/retrieval/context_assembler.py) orders chunks cleanly so the LLM sees complete structural context: target symbol → class parent/siblings → direct graph neighbors → remaining source chunks (`file → class → function`) → tests (if enabled). It enforces `token_budget: 3000` by dropping whole chunks rather than truncating mid-function.
+
+### 5. 4-Point Programmatic Citation Validation
+
+[`src/generation/generate.py`](src/generation/generate.py) prompts the generator for strict JSON (`{answer, evidence: [{file, symbol, lines}]}`), falls back gracefully to raw text on parse errors, and instructs the model to emit `"Not found in the indexed codebase"` on out-of-distribution queries. Every citation is checked programmatically by [`src/generation/citation_validator.py`](src/generation/citation_validator.py):
+
+- `file_ok` — cited file exists in the indexed repository
+- `symbol_ok` — cited symbol exists in `SymbolTable`
+- `lines_ok` — `[start, end]` falls inside the matched chunk's line boundaries
+- `retrieved_ok` — cited chunk was actually present in the retrieved prompt context
+
+All runs append `trace_id`, router weights, active channels, retrieved IDs, citation checks, and latency to `./data/logs/prompts.jsonl`.
 
 ---
 
-### Symbol Table — 5-Level Confidence Resolution
+## Benchmark Results
 
-The symbol table maintains three in-memory indices built at ingest time:
-- `simple_names`: `"validate_token" → [chunk_id_1, chunk_id_2, ...]`
-- `qualified_names`: `"auth.UserService.validate_token" → chunk_id`
-- `file_index`: `"src/auth.py" → [chunk_id_1, ...]`
-
-Resolution levels (in order of attempt):
-
-| Level | Condition | Confidence | Action |
-|---|---|---|---|
-| 1 | Exact qualified name match | `exact` | Return 1 result |
-| 2 | Unique simple name (1 match) | `exact` | Return 1 result |
-| 3 | Simple name, 2–3 candidates | `ambiguous` | Return all candidates |
-| 4 | Simple name, 4+ candidates | `noisy` | Skip (too ambiguous) |
-| 5 | No match | — | Return `None` |
-
-Disambiguation scoring for ambiguous matches: same class → 0.8, same file → 0.6, different file → 0.4.
-
----
-
-### Graph Schema (Neo4j)
-
-**Node Labels:** `File`, `Module`, `Class`, `Function`, `Method`, `External`, `Variable`, `Constant`, `ConfigFile`
-
-**Edge Types:**
-
-| Edge | Meaning |
-|---|---|
-| `CONTAINS` | File/class contains a function/method/class |
-| `INHERITS` | Class inherits from another class |
-| `IMPORTS` | File imports from another module |
-| `CALLS` | Function/method calls another (with `resolution`, `confidence`, `line`) |
-| `READS` | Function reads a variable/constant |
-| `WRITES` | Function writes a variable/constant |
-
-All traversals are bounded to **1–2 hops** — never unbounded. Cypher batching uses `UNWIND` in 500-item chunks for high-throughput ingestion.
-
----
-
-### CodeChunk Structure
-
-Every indexed unit is a `CodeChunk`:
-
-```python
-@dataclass
-class CodeChunk:
-    chunk_id: str          # 16-char hex prefix of SHA-256(file_path:start_line:end_line)
-    text: str              # Contextual embedding text (FILE / CLASS / FUNCTION / DECORATORS / SIGNATURE / DOCSTRING / CODE)
-    raw_code: str          # Exact unmodified source
-    node_type: str         # "function" | "method" | "class"
-    name: str              # Simple name (e.g. "validate_token")
-    qualified_name: str    # Fully-qualified (e.g. "auth.UserService.validate_token")
-    file_path: str
-    start_line: int
-    end_line: int
-    parent_name: str | None    # Containing class, if any
-    docstring: str | None
-    signature: str | None      # e.g. "validate_token(token: str) -> User"
-    decorators: list[str]      # e.g. ["@app.route('/login')", "@requires_auth"]
-    artifact_type: str         # "source" | "test" | "config" | "docs"
-```
-
-**Artifact retrieval weights** (configurable in `config.yaml`):
-- `source` → 1.0
-- `test` → 0.6 (indexed but excluded from context by default)
-- `config` → 0.4
-- `docs` → 0.4
-
-**Artifact detection rules:**
-- `test_*.py`, `*_test.py`, `tests/**`, `conftest.py` → `test`
-- `.yaml`, `.yml`, `.toml`, `.cfg`, `.ini` → `config`
-- `.md`, `.rst` → `docs`
-- Everything else → `source`
-
-Chunk sizing uses a **soft ceiling** (`max_chunk_tokens: 512`): if a class chunk exceeds the ceiling, it splits into per-method chunks while preserving parent class context headers. Never uses a fixed sliding window.
-
----
-
-### Citation Validation — 4-Point Guarantee
-
-For every `{file, symbol, lines}` citation generated by the LLM:
-
-| Check | What it verifies |
-|---|---|
-| `file_ok` | The cited file exists in the indexed repository |
-| `symbol_ok` | The cited symbol name is registered in the symbol table |
-| `lines_ok` | The cited line range falls within a real chunk's boundaries |
-| `retrieved_ok` | The cited chunk was actually retrieved (not hallucinated from training data) |
-
-`all_valid = True` only when all four checks pass for every citation. Results are logged per-citation and included in the JSONL trace.
-
----
-
-### Generation System Prompt
-
-The LLM generation step uses a carefully constructed system prompt that enforces:
-
-1. **Context-only answers** — "answer the user's question using ONLY the provided code snippets"
-2. **Structured JSON output** — mandatory `{answer, evidence: [{file, symbol, lines}]}` schema
-3. **OOD rejection** — "If context does not contain enough information, set answer to 'Not found in the indexed codebase' and evidence to an empty list. Do not guess or hallucinate code."
-4. **Intent inference** — if the user asks "how does an LLM call occur", they mean *within the codebase being queried*
-5. **Fallback robustness** — if JSON parsing fails, the system returns `{answer: raw_text, evidence: []}` instead of crashing
-
----
-
-## Configuration
-
-All settings live in [`config.yaml`](config.yaml). Key toggles:
-
-```yaml
-embedding:
-  provider: "jina_local"       # jina_local | colbert_local | voyage
-
-llm:
-  router:
-    strategy: "llm"            # llm | heuristic (no model needed)
-    model: "qwen2.5-coder:1.5b"
-  generation:
-    provider: "ollama"         # ollama | gemini | groq | openrouter
-    model: "qwen2.5-coder:7b"
-    max_tokens: 2048
-    temperature: 0.1
-
-retrieval:
-  lexical:
-    enabled: true
-  semantic:
-    enabled: true
-    top_k: 30
-  structural:
-    enabled: true
-    max_hops: 2                # bounded 1-2, never unbounded
-  router:
-    min_confidence_threshold: 0.3   # strategy only runs if weight >= this
-  fusion:
-    method: "rrf"
-    rrf_k: 60
-  reranker:
-    enabled: true
-    model: "BAAI/bge-reranker-base"
-    top_n_in: 30
-    top_n_out: 25
-
-context_assembly:
-  token_budget: 3000
-  hierarchy_aware: true
-  include_tests: false           # test chunks indexed but excluded by default
-  test_priority: "after_source"
-
-generation:
-  require_structured_evidence: true
-
-logging:
-  mode: "metadata"             # metadata | full (full adds raw prompts to log)
-  prompts_log_path: "./data/logs/prompts.jsonl"
-  log_level: "INFO"
-
-eval:
-  golden_set_path: "./eval/golden_set.jsonl"
-  ablation_combos:             # run_eval.py loops these — no code changes needed
-    - {lexical: true,  semantic: false, structural: false, reranker: false}
-    - {lexical: false, semantic: true,  structural: false, reranker: false}
-    - {lexical: true,  semantic: true,  structural: false, reranker: false}
-    - {lexical: true,  semantic: true,  structural: true,  reranker: false}
-    - {lexical: true,  semantic: true,  structural: true,  reranker: true}
-```
-
-### Switching LLM Providers
-
-```yaml
-# Gemini (cloud)
-llm:
-  generation:
-    provider: "gemini"
-    model: "gemini-2.5-flash"
-    # Set GEMINI_API_KEY in .env
-
-# Groq (cloud, very fast)
-llm:
-  generation:
-    provider: "groq"
-    model: "llama-3.3-70b-versatile"
-    # Set GROQ_API_KEY in .env
-
-# OpenRouter (cloud, access to many models)
-llm:
-  generation:
-    provider: "openrouter"
-    model: "qwen/qwen3-coder:free"
-    # Set OPENROUTER_API_KEY in .env
-```
-
-### Switching Embedding Providers
-
-```yaml
-# ColBERT late-interaction (multi-vector, MaxSim, no separate reranker needed)
-# Requires: pip install fastembed
-embedding:
-  provider: "colbert_local"
-
-# Voyage AI cloud embedding (best for code, 1024-dim)
-# Free tier: 200M tokens
-embedding:
-  provider: "voyage"
-  # Set VOYAGE_API_KEY in .env
-```
-
----
-
-## Performance & Benchmarks
-
-Evaluated across 100-query and 200-query stress suites spanning lexical, semantic, structural, adversarial, and out-of-distribution query categories.
+Evaluated across the [100-query](eval/benchmark_100_queries.py) and [200-query](eval/benchmark_200_queries.py) benchmark suites spanning lexical, multi-hop structural, semantic, out-of-distribution (OOD), and adversarial queries.
 
 ### Retrieval Effectiveness
 
-| Metric | Result | Notes |
-|---|---|---|
+| Metric | Score | Notes |
+|:--|:--:|:--|
 | **MRR (Mean Reciprocal Rank)** | **> 0.91** | High top-rank relevance across fused strategies |
-| **Hit Rate @ 1 (Top-1 Accuracy)** | **~88–91%** | Target symbol ranked first |
-| **Hit Rate @ 5** | **~96–98%** | Target captured in top-5 evidence |
-| **Hit Rate @ 10** | **> 99%** | Relevant code in retrieval window |
-| **OOD Rejection Accuracy** | **100%** | Correctly detects concepts not in the codebase |
-| **Citation Verification Accuracy** | **100%** | Programmatic 4-point check; zero hallucinated citations |
+| **Hit Rate @ 1 (Top-1 Accuracy)** | **~88–91%** | Exact target symbol ranked first |
+| **Hit Rate @ 5** | **~96–98%** | Target evidence captured within top 5 results |
+| **Hit Rate @ 10** | **> 99%** | Relevant code captured within top 10 window |
+| **OOD Rejection Accuracy** | **100%** | Correctly detects concepts absent from the codebase |
+| **Citation Verification Accuracy** | **100%** | Programmatic 4-point check (`file_ok`, `symbol_ok`, `lines_ok`, `retrieved_ok`) |
 
 ### Component Latency & Throughput
 
 | Component | Latency / Throughput | Details |
-|---|---|---|
-| **Symbol Table Resolution** | **> 10,000 lookups/sec** (~3.5 µs/lookup) | In-memory dictionary, 5-level confidence |
-| **AST Parse + Chunk** | **< 0.5s** for 50+ files / 600+ chunks | Direct Tree-sitter C-binding, no query DSL |
-| **Qdrant Vector Search** | **~2–5 ms** (P95 < 10 ms) | Embedded local, cosine similarity, metadata filtering |
-| **Neo4j Graph Traversal** | **~10–25 ms** (P95 < 35 ms) | Bounded 1–2 hops, `UNWIND`-batched Cypher |
-| **Hybrid Multi-Channel Retrieval** | **~150–250 ms** | Route + Lexical + Semantic + Structural + RRF |
-| **Neural Cross-Encoder Reranker** | **~80–120 ms** | Local `bge-reranker-base` / MiniLM |
-| **Full End-to-End Query** | **~1.2–2.5 s** | Retrieval + LLM generation + citation validation |
+|:--|:--:|:--|
+| **Symbol Table Resolution** | **> 10,000 lookups/sec** | In-memory 3-index dict (~3.5 µs/lookup), 5-level confidence |
+| **AST Parse + Chunk** | **< 0.5 s** | 50+ files / 600+ chunks via direct Tree-sitter C-binding |
+| **Qdrant Vector Search** | **~2–5 ms** | Embedded local store, cosine similarity (`P95 < 10 ms`) |
+| **Neo4j Graph Traversal** | **~10–25 ms** | Bounded 1–2 hops, `UNWIND`-batched Cypher (`P95 < 35 ms`) |
+| **Hybrid Multi-Channel Retrieval** | **~150–250 ms** | Route + Lexical + Semantic + Structural + RRF (`k=60`) |
+| **Neural Cross-Encoder Reranker** | **~80–120 ms** | Local `BAAI/bge-reranker-base` / MiniLM |
+| **Full End-to-End Query** | **~1.2–2.5 s** | Retrieval + LLM generation + 4-point citation check |
 | **Jina Embedding (613 chunks)** | **~80 s CPU / ~5 s GPU** | 512-token soft ceiling prevents attention explosion |
 
-### Test Suite
+### Configured Ablation Matrix
 
-**251 / 251 tests pass** across 24 test suites covering every component.
-
----
-
-## Evaluation
-
-### Ablation Evaluation (run_eval.py)
-
-Tests every combination of retrieval strategies against a golden set. Ablation combos are declared purely in `config.yaml` under `eval.ablation_combos` — no code changes needed to add new combos.
-
-```bash
-python eval/run_eval.py
-```
-
-Ablation combos:
+[`eval/run_eval.py`](eval/run_eval.py) sweeps the strategy combinations declared in [`config.yaml`](config.yaml) (`eval.ablation_combos`) and reports file recall@5, symbol accuracy, citation validity, and P50/P95 latency:
 
 | Lexical | Semantic | Structural | Reranker |
-|:---:|:---:|:---:|:---:|
+|:--:|:--:|:--:|:--:|
 | ✓ | ✗ | ✗ | ✗ |
 | ✗ | ✓ | ✗ | ✗ |
 | ✓ | ✓ | ✗ | ✗ |
 | ✓ | ✓ | ✓ | ✗ |
 | ✓ | ✓ | ✓ | ✓ |
 
-Metrics per combo: file recall@5, symbol accuracy, citation validity rate, latency P50/P95.
+---
 
-### Stress Benchmarks
+## Configuration & Providers
+
+Every layer is swappable in [`config.yaml`](config.yaml) without modifying pipeline code:
+
+| Layer | Local Default | Swappable Alternatives |
+|:--|:--|:--|
+| **Embedding** | `jina_local` (`jinaai/jina-embeddings-v2-base-code`, 768-dim) | `colbert_local` (`colbert-ir/colbertv2.0` via `fastembed`), `voyage` (`voyage-code-3`) |
+| **Vector Store** | Embedded Qdrant (`./data/qdrant`) | — |
+| **Graph DB** | Neo4j (`bolt://localhost:7687`) | Bypassed gracefully if offline |
+| **Router** | `llm` (`qwen2.5-coder:1.5b` via Ollama) | `heuristic` (rule-based, no LLM call) |
+| **Generator** | `ollama` (`qwen2.5-coder:7b`) | `gemini` (`gemini-2.5-flash`), `groq` (`llama-3.3-70b-versatile`), `openrouter` |
+| **Reranker** | `BAAI/bge-reranker-base` (enabled) | Any `sentence-transformers` cross-encoder, or `enabled: false` |
+
+---
+
+## Quickstart
+
+### 1. Install
 
 ```bash
-# 100-query benchmark: 25 lexical + 25 structural + 20 semantic + 15 OOD + 15 adversarial
-# Reports MRR, Hit@1/3/5/10, Precision@1/5, MAP, NDCG@5/10, latency P50/P90/P95/P99
-python eval/benchmark_100_queries.py
+git clone https://github.com/HemanthMuthyamDevareddy/Code-RAG-Hybrid-Retrieval-for-Codebase-Question-Answering.git
+cd Code-RAG-Hybrid-Retrieval-for-Codebase-Question-Answering
 
-# 200-query benchmark: 40 queries × 5 categories
-# Includes deceptive OOD negatives and adversarial edge cases
-python eval/benchmark_200_queries.py
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+
+pip install -r requirements.txt
+cp .env.example .env
 ```
 
-### Build Your Own Golden Set
+### 2. Configure Environment & Local Models
+
+Set `NEO4J_USER` and `NEO4J_PASSWORD` in `.env` (optional cloud keys: `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `VOYAGE_API_KEY`). Then start Neo4j at `bolt://localhost:7687` and pull the default Ollama models:
 
 ```bash
-# Mine queries from GitHub issues
-python eval/mine_issues.py --repo owner/repo --output eval/golden_set.jsonl
+ollama pull qwen2.5-coder:1.5b   # Router
+ollama pull qwen2.5-coder:7b     # Generator
+```
 
-# Interactive manual scoring (0 / 1 / 2 rubric)
+### 3. Index & Query
+
+```bash
+# Index a Python repository (add --incremental to skip unchanged files via SHA-256)
+python cli.py ingest ./path/to/repo
+python cli.py ingest ./path/to/repo --incremental
+
+# Ask lexical, structural, or conceptual questions
+python cli.py ask "What does extract_variables do?"
+python cli.py ask "Who calls _batch_run in GraphStore?"
+python cli.py ask "What would break if I change connect_db?"
+
+# Interactive multi-turn chat (rolling 3-turn history) or custom config
+python cli.py chat
+python cli.py --config custom.yaml ask "Who inherits from Embedder?" --repo ./other-repo
+```
+
+---
+
+## Testing & Evaluation
+
+### Offline & Live Tests
+
+The unit and integration test suite mocks Neo4j, Qdrant, and LLM clients so all 251 tests run without external services:
+
+```bash
+# Offline unit & integration suite (251 tests across 23 modules)
+python -m pytest tests/ -v --ignore=tests/test_e2e_stress.py
+
+# Live end-to-end stress test (requires running Neo4j + ingested repo)
+python tests/test_e2e_stress.py
+```
+
+### Ablations & IR Benchmarks
+
+```bash
+# Run ablation combinations defined in config.yaml (eval.ablation_combos)
+python eval/run_eval.py
+
+# Multi-category IR & stress benchmarks (MRR, Hit@k, Precision@k, MAP, NDCG@k, OOD rejection, latency)
+python eval/benchmark_100_queries.py
+python eval/benchmark_200_queries.py
+
+# Build and score custom golden evaluation sets
+python eval/mine_issues.py --repo owner/repo --output eval/golden_set.jsonl
 python eval/manual_scoring.py
 ```
 
 ---
 
-## Testing
+## Repository Structure
 
-```bash
-# Run the full test suite (no infrastructure needed — all external deps are mocked)
-python -m pytest tests/ -v
-
-# Run a specific module
-python -m pytest tests/test_pipeline.py -v
-
-# Run end-to-end stress test (requires running Neo4j + Qdrant + ingested repo)
-python tests/test_e2e_stress.py
-```
-
-**Test coverage by component:**
-
-| Test File | Tests | What It Covers |
-|---|---|---|
-| `test_pipeline.py` | 34 | Full pipeline, all 9 stages, citation validation, JSONL logging, error handling |
-| `test_parsing.py` | 17 | AST extraction: functions, classes, methods, decorators, call sites, imports |
-| `test_chunker.py` | 17 | Artifact detection, embedding text, soft-ceiling sizing, deterministic chunk IDs |
-| `test_ingest.py` | 12 | File discovery, call resolution (exact/inferred/unresolved), two-pass ingestion |
-| `test_router.py` | 14 | Heuristic patterns, LLM mode, fallback, `should_run` gating, directional routing |
-| `test_symbol_table.py` | 15 | 5 confidence levels, 3 indices, `pick_best_guess`, `confidence_score` |
-| `test_generate.py` | 19 | JSON parsing, markdown stripping, field validation, fallback on JSON errors |
-| `test_context_assembler.py` | 9 | Dedup, priority ordering, token budget, hierarchy grouping |
-| `test_citation_validator.py` | 8 | All 4 checks, hallucination detection, `to_dict()` |
-| `test_fusion.py` | 7 | Single/multi-list, dedup, custom k, metadata preservation |
-| `test_structural.py` | 13 | Incoming/outgoing/both directions, dedup, max_hops forwarding |
-| `test_lexical.py` | 10 | Exact/ambiguous/noisy scoring, dedup, qualified names |
-| `test_semantic.py` | 8 | Query embedding, vector search, symbol table enrichment |
-| `test_reranker.py` | 5 | Disabled passthrough, mock cross-encoder, error fallback |
-| `test_logging_utils.py` | 15 | ISO timestamps, JSONL append, directory creation |
-| `test_config.py` | 8 | Config loading, all sections, env injection |
-| And 8 more... | 51 | Variable extraction, config ingestion, graph batching, incremental ingest, etc. |
-
----
-
-## Project Structure
-
-```
+```text
 code-rag/
-├── cli.py                          # CLI entrypoint: ingest / ask / chat
-├── config.yaml                     # All configuration toggles (fully data-driven)
-├── requirements.txt                # Runtime + test dependencies
+├── cli.py                          # CLI entrypoint (ingest, ask, chat)
+├── config.yaml                     # Retrieval, chunking, provider, and eval settings
+├── requirements.txt                # Project dependencies
 ├── .env.example                    # Environment variable template
 │
 ├── src/
-│   ├── config.py                   # Typed dataclasses mirroring config.yaml
-│   ├── parsing.py                  # Tree-sitter AST walk: functions, classes, calls, variables
-│   ├── chunker.py                  # CodeChunk builder, artifact detection, soft-ceiling sizing
-│   ├── symbol_table.py             # 3-index in-memory symbol lookup (5 confidence levels)
-│   ├── embedders.py                # Jina / ColBERT / Voyage embedder interface
-│   ├── vector_store.py             # Qdrant embedded wrapper: upsert, search, filter
-│   ├── graph_store.py              # Neo4j wrapper: schema, UNWIND batching, bounded traversals
-│   ├── llm.py                      # Ollama / Gemini / Groq / OpenRouter LLM clients
-│   ├── ingest.py                   # Two-pass ingestion pipeline + incremental indexing
-│   ├── pipeline.py                 # Main ask() pipeline (9 stages)
-│   ├── logging_utils.py            # JSONL logging, ISO timestamps
-│   │
+│   ├── ingest.py                   # Two-pass AST indexing + SHA-256 incremental mode
+│   ├── pipeline.py                 # Query orchestrator and JSONL trace logging
+│   ├── parsing.py                  # Tree-sitter Python AST extraction
+│   ├── chunker.py                  # CodeChunk builder, soft ceiling, artifact weights
+│   ├── symbol_table.py             # 3-index symbol table and 5-level resolution
+│   ├── embedders.py                # Jina, ColBERT, and Voyage embedder clients
+│   ├── vector_store.py             # Embedded Qdrant client wrapper
+│   ├── graph_store.py              # Neo4j schema, batched writes, bounded traversals
+│   ├── llm.py                      # Ollama, Gemini, Groq, and OpenRouter clients
+│   ├── config.py                   # YAML + env config loader
+│   ├── logging_utils.py            # JSONL trace logging
 │   ├── retrieval/
-│   │   ├── candidate_extraction.py # Query-time symbol + file path candidate detection
-│   │   ├── router.py               # Weighted router: LLM + heuristic, RetrievalPlan
-│   │   ├── lexical.py              # Symbol table direct lookup retrieval
-│   │   ├── semantic.py             # Dense vector search retrieval
-│   │   ├── structural.py           # Neo4j graph traversal retrieval (directional)
+│   │   ├── candidate_extraction.py # Query-time symbol & file path detection
+│   │   ├── router.py               # Weighted LLM + heuristic query router
+│   │   ├── lexical.py              # SymbolTable + quoted-string retrieval
+│   │   ├── semantic.py             # Qdrant vector search
+│   │   ├── structural.py           # Bounded Neo4j graph traversal
 │   │   ├── fusion.py               # Reciprocal Rank Fusion (RRF)
-│   │   ├── reranker.py             # Optional cross-encoder reranking
-│   │   └── context_assembler.py    # Hierarchy-aware context assembly with token budget
-│   │
+│   │   ├── reranker.py             # Optional CrossEncoder reranking
+│   │   └── context_assembler.py    # Hierarchy-aware context assembly
 │   └── generation/
-│       ├── generate.py             # Structured JSON generation + OOD rejection + fallback
+│       ├── generate.py             # Structured JSON generation + OOD rejection
 │       └── citation_validator.py   # 4-point programmatic citation verification
 │
 ├── eval/
-│   ├── golden_set.jsonl            # Ground truth evaluation set
-│   ├── run_eval.py                 # Ablation evaluation harness (data-driven via config.yaml)
-│   ├── benchmark_100_queries.py    # 100-query stress benchmark (5 categories, full IR metrics)
-│   ├── benchmark_200_queries.py    # 200-query deep benchmark (40 per category)
-│   ├── mine_issues.py              # GitHub issue miner for building golden sets
-│   └── manual_scoring.py          # Interactive 0/1/2 scoring rubric
+│   ├── run_eval.py                 # Config-driven ablation evaluation harness
+│   ├── benchmark_100_queries.py    # 100-query IR & stress benchmark (5 categories)
+│   ├── benchmark_200_queries.py    # 200-query deep IR benchmark (40 per category)
+│   ├── golden_set.jsonl            # Golden evaluation dataset
+│   ├── mine_issues.py              # GitHub issue miner for golden sets
+│   └── manual_scoring.py           # Interactive 0/1/2 answer scoring CLI
 │
-└── tests/
-    ├── test_pipeline.py            # Full pipeline integration tests (34 tests)
-    ├── test_parsing.py             # AST extraction tests
-    ├── test_chunker.py             # Chunk building tests
-    ├── test_symbol_table.py        # Symbol resolution tests
-    ├── test_router.py              # Routing logic tests
-    ├── test_generate.py            # Generation + JSON parsing tests
-    ├── test_citation_validator.py  # Citation checking tests
-    ├── test_fusion.py              # RRF tests
-    ├── test_structural.py          # Graph retrieval tests
-    ├── test_lexical.py             # Lexical retrieval tests
-    ├── test_semantic.py            # Semantic retrieval tests
-    ├── test_reranker.py            # Reranker tests
-    ├── test_context_assembler.py   # Context assembly tests
-    ├── test_ingest.py              # Ingestion pipeline tests
-    ├── test_e2e_stress.py          # End-to-end + stress test suite
-    └── ...                         # 9 more test modules
-```
-
----
-
-## Example Queries
-
-The system handles a wide variety of developer questions:
-
-**Lexical — "what does X do?"**
-```bash
-python cli.py ask "What does extract_variables do?"
-python cli.py ask "What parameters does create_embedder accept?"
-python cli.py ask "What exception does validate_token raise on failure?"
-```
-
-**Structural — call graph / blast radius**
-```bash
-python cli.py ask "Who calls _batch_run in GraphStore?"
-python cli.py ask "What functions does ingest_repo call?"
-python cli.py ask "What would break if I change connect_db?"
-python cli.py ask "What inherits from the Embedder base class?"
-```
-
-**Semantic — conceptual / architectural**
-```bash
-python cli.py ask "How does reciprocal rank fusion combine retrieval results?"
-python cli.py ask "Explain the two-pass ingestion pipeline."
-python cli.py ask "How does the citation validator detect hallucinations?"
-python cli.py ask "What is the soft ceiling chunking strategy?"
-```
-
-**Exact string / error lookup**
-```bash
-python cli.py ask "What causes 'Storage folder is already accessed by another instance of Qdrant client'?"
+└── tests/                          # 23 mocked unit/integration modules (251 tests) + test_e2e_stress.py
 ```
