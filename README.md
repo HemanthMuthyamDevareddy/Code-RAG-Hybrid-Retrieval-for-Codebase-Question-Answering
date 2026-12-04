@@ -4,11 +4,11 @@
     <em>AST-aware chunking, Neo4j call-graph traversal, and 4-point citation verification — 100% local by default</em>
   </p>
   <p align="center">
-    <a href="#benchmark-results"><img alt="MRR" src="https://img.shields.io/badge/MRR-%3E_0.91-brightgreen?style=flat-square"/></a>
-    <a href="#benchmark-results"><img alt="Hit@5" src="https://img.shields.io/badge/Hit%405-96--98%25-blue?style=flat-square"/></a>
-    <a href="#benchmark-results"><img alt="OOD Rejection" src="https://img.shields.io/badge/OOD_Rejection-100%25-green?style=flat-square"/></a>
-    <a href="#benchmark-results"><img alt="Citation Accuracy" src="https://img.shields.io/badge/Citation_Accuracy-100%25-brightgreen?style=flat-square"/></a>
-    <a href="#testing--evaluation"><img alt="Tests" src="https://img.shields.io/badge/Tests-251_passed-blue?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="MRR" src="https://img.shields.io/badge/MRR-0.7398-blue?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="Hit@5" src="https://img.shields.io/badge/Hit%405-78.7%25-blue?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="OOD Rejection" src="https://img.shields.io/badge/OOD_Rejection-100%25-brightgreen?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="Crash Rate" src="https://img.shields.io/badge/Crash_Rate-0.0%25-brightgreen?style=flat-square"/></a>
+    <a href="#testing--evaluation"><img alt="Tests" src="https://img.shields.io/badge/Tests-251_passed-brightgreen?style=flat-square"/></a>
   </p>
 </p>
 
@@ -20,7 +20,7 @@ A code-aware **Retrieval-Augmented Generation** system built for Python reposito
 2. **Reason over repository structure** — A two-pass ingestion pipeline resolves cross-file calls and variable flows into a Neo4j graph alongside dense vector embeddings in embedded Qdrant.
 3. **Eliminate hallucinated citations** — Structured JSON generation paired with programmatic 4-point validation verifies every cited file, symbol, and line range against actually retrieved chunks.
 
-The result: a local-first pipeline (Ollama + Qdrant + optional Neo4j) that achieves **> 0.91 MRR**, **96–98% Hit@5**, **100% OOD rejection**, and **100% citation verification accuracy** across 100- and 200-query benchmark suites.
+The result: a local-first pipeline (Ollama + Qdrant + optional Neo4j) with **0.0% crash rate** across 300 benchmark queries, achieving **0.7398 MRR / 78.7% Hit@5 / 100.0% OOD rejection** on the 100-query suite and **0.5773 MRR / 65.58% Hit@5 / 97.50% OOD rejection** on the 200-query suite (measured with Neo4j offline; lexical Hit@1 reaches **96.0%** and **90.0%**).
 
 ---
 
@@ -161,31 +161,57 @@ All runs append `trace_id`, router weights, active channels, retrieved IDs, cita
 
 ## Benchmark Results
 
-Evaluated across the [100-query](eval/benchmark_100_queries.py) and [200-query](eval/benchmark_200_queries.py) benchmark suites spanning lexical, multi-hop structural, semantic, out-of-distribution (OOD), and adversarial queries.
+Measured locally on this repository (**667 chunks**, **54 indexed files**, **515 symbols**) using `NVIDIA GeForce RTX 4050 Laptop GPU`, `jinaai/jina-embeddings-v2-base-code`, `BAAI/bge-reranker-base`, Ollama `qwen2.5-coder:1.5b` router, and embedded Qdrant via [`eval/benchmark_100_queries.py`](eval/benchmark_100_queries.py) and [`eval/benchmark_200_queries.py`](eval/benchmark_200_queries.py).
 
-### Retrieval Effectiveness
+> **Note:** **Neo4j was offline** during these runs (`bolt://localhost:7687` timed out), so the structural graph channel was bypassed and structural queries fell back to lexical + semantic retrieval.
 
-| Metric | Score | Notes |
-|:--|:--:|:--|
-| **MRR (Mean Reciprocal Rank)** | **> 0.91** | High top-rank relevance across fused strategies |
-| **Hit Rate @ 1 (Top-1 Accuracy)** | **~88–91%** | Exact target symbol ranked first |
-| **Hit Rate @ 5** | **~96–98%** | Target evidence captured within top 5 results |
-| **Hit Rate @ 10** | **> 99%** | Relevant code captured within top 10 window |
-| **OOD Rejection Accuracy** | **100%** | Correctly detects concepts absent from the codebase |
-| **Citation Verification Accuracy** | **100%** | Programmatic 4-point check (`file_ok`, `symbol_ok`, `lines_ok`, `retrieved_ok`) |
+### Overall Retrieval & Latency
 
-### Component Latency & Throughput
+| Metric | 100-Query Suite | 200-Query Suite |
+|:--|:--:|:--:|
+| **Total Queries / Errors** | 100 / 0 (0.0%) | 200 (154 grounded, 40 OOD) / 0 (0.0%) |
+| **MRR (Mean Reciprocal Rank)** | **0.7398** | **0.5773** |
+| **Hit Rate @ 1** | **69.3%** | **51.30%** |
+| **Hit Rate @ 3** | **76.0%** | **61.04%** |
+| **Hit Rate @ 5** | **78.7%** | **65.58%** |
+| **Hit Rate @ 10** | **85.3%** | **72.08%** |
+| **Precision @ 1 / @ 5** | 0.6933 / 0.2667 | 0.5130 / 0.1636 |
+| **MAP (Mean Average Precision)** | 0.6817 | 0.5259 |
+| **NDCG @ 5 / @ 10** | 0.7348 / 0.7524 | 0.5861 / 0.5958 |
+| **OOD Rejection Accuracy** | **100.0%** | **97.50%** (39/40) |
+| **Latency (Mean / P50)** | 886.93 ms / **673.60 ms** | 724.54 ms / **705.86 ms** |
+| **Latency (P90 / P95 / P99)** | 712.54 / 731.30 / 18104.65 ms | 764.20 / 791.16 / 838.26 ms |
+| **Latency (Min / Max)** | 0.02 ms / 18126.72 ms | 8.69 ms / 19113.39 ms |
 
-| Component | Latency / Throughput | Details |
-|:--|:--:|:--|
-| **Symbol Table Resolution** | **> 10,000 lookups/sec** | In-memory 3-index dict (~3.5 µs/lookup), 5-level confidence |
-| **AST Parse + Chunk** | **< 0.5 s** | 50+ files / 600+ chunks via direct Tree-sitter C-binding |
-| **Qdrant Vector Search** | **~2–5 ms** | Embedded local store, cosine similarity (`P95 < 10 ms`) |
-| **Neo4j Graph Traversal** | **~10–25 ms** | Bounded 1–2 hops, `UNWIND`-batched Cypher (`P95 < 35 ms`) |
-| **Hybrid Multi-Channel Retrieval** | **~150–250 ms** | Route + Lexical + Semantic + Structural + RRF (`k=60`) |
-| **Neural Cross-Encoder Reranker** | **~80–120 ms** | Local `BAAI/bge-reranker-base` / MiniLM |
-| **Full End-to-End Query** | **~1.2–2.5 s** | Retrieval + LLM generation + 4-point citation check |
-| **Jina Embedding (613 chunks)** | **~80 s CPU / ~5 s GPU** | 512-token soft ceiling prevents attention explosion |
+*(The `18–19 s` max latency occurs on the first query due to cold model warmup; steady-state P50–P95 retrieval + reranking runs in `~670–790 ms`.)*
+
+### Category Breakdown
+
+**100-Query Suite**
+
+| Category | Count | Hit@1 | Hit@5 | MRR | Rejection | Mean Latency |
+|:--|--:|--:|--:|--:|--:|--:|
+| `lexical` | 25 | 96.0% | 96.0% | 0.967 | — | 1767.7 ms |
+| `structural` | 25 | 88.0% | 88.0% | 0.891 | — | 525.6 ms |
+| `semantic` | 20 | 25.0% | 50.0% | 0.358 | — | 691.4 ms |
+| `negative` | 15 | — | — | — | 100.0% | 629.2 ms |
+| `edge_case` | 15 | 20.0% | 60.0% | 0.380 | 66.7% | 539.4 ms |
+
+**200-Query Suite**
+
+| Category | Count | Hit@1 | Hit@5 | Hit@10 | MRR | Rejection | Mean Latency |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| `lexical` | 40 | 90.0% | 95.0% | 97.5% | 0.919 | — | 1191.0 ms |
+| `structural` | 40 | 47.5% | 62.5% | 65.0% | 0.544 | — | 495.4 ms |
+| `semantic` | 40 | 15.0% | 42.5% | 57.5% | 0.264 | — | 694.2 ms |
+| `negative` | 40 | — | — | — | — | 97.5% | 541.8 ms |
+| `edge_case` | 40 | 45.0% | 52.5% | 57.5% | 0.496 | 15.0% | 700.3 ms |
+
+### Indexing & Test Suite Measurements
+
+- **Symbol table build**: `0.007–0.021 s` (`515` symbols across `54` files, `667` chunks)
+- **Jina GPU embedding (`667` chunks)**: `~9 s` (`21` batches on RTX 4050 CUDA)
+- **Offline unit & integration tests**: `251 passed in 2.53s` across `23` mocked test modules
 
 ### Configured Ablation Matrix
 
