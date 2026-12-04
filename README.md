@@ -4,10 +4,9 @@
     <em>AST-aware chunking, Neo4j call-graph traversal, and 4-point citation verification — 100% local by default</em>
   </p>
   <p align="center">
-    <a href="#benchmark-results"><img alt="MRR" src="https://img.shields.io/badge/MRR-0.7398-blue?style=flat-square"/></a>
-    <a href="#benchmark-results"><img alt="Hit@5" src="https://img.shields.io/badge/Hit%405-78.7%25-blue?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="MRR (100Q)" src="https://img.shields.io/badge/MRR_(100Q)-0.7398-blue?style=flat-square"/></a>
+    <a href="#benchmark-results"><img alt="Hit@5 (100Q)" src="https://img.shields.io/badge/Hit%405_(100Q)-78.7%25-blue?style=flat-square"/></a>
     <a href="#benchmark-results"><img alt="OOD Rejection" src="https://img.shields.io/badge/OOD_Rejection-100%25-brightgreen?style=flat-square"/></a>
-    <a href="#benchmark-results"><img alt="Crash Rate" src="https://img.shields.io/badge/Crash_Rate-0.0%25-brightgreen?style=flat-square"/></a>
     <a href="#testing--evaluation"><img alt="Tests" src="https://img.shields.io/badge/Tests-251_passed-brightgreen?style=flat-square"/></a>
   </p>
 </p>
@@ -20,7 +19,7 @@ A code-aware **Retrieval-Augmented Generation** system built for Python reposito
 2. **Reason over repository structure** — A two-pass ingestion pipeline resolves cross-file calls and variable flows into a Neo4j graph alongside dense vector embeddings in embedded Qdrant.
 3. **Eliminate hallucinated citations** — Structured JSON generation paired with programmatic 4-point validation verifies every cited file, symbol, and line range against actually retrieved chunks.
 
-The result: a local-first pipeline (Ollama + Qdrant + optional Neo4j) with **0.0% crash rate** across 300 benchmark queries, achieving **0.7398 MRR / 78.7% Hit@5 / 100.0% OOD rejection** on the 100-query suite and **0.5773 MRR / 65.58% Hit@5 / 97.50% OOD rejection** on the 200-query suite (measured with Neo4j offline; lexical Hit@1 reaches **96.0%** and **90.0%**).
+The result: a local-first pipeline (Ollama + Qdrant + optional Neo4j) that achieves **0.7398 MRR**, **78.7% Hit@5** (**96.0% lexical Hit@1**), and **100.0% OOD rejection** on the 100-query benchmark (**0.5773 MRR**, **65.58% Hit@5**, **97.50% OOD rejection** on the 200-query suite) even with Neo4j offline, alongside **251/251** passing offline tests.
 
 ---
 
@@ -161,33 +160,26 @@ All runs append `trace_id`, router weights, active channels, retrieved IDs, cita
 
 ## Benchmark Results
 
-Measured locally on this repository (**667 chunks**, **54 indexed files**, **515 symbols**) using `NVIDIA GeForce RTX 4050 Laptop GPU`, `jinaai/jina-embeddings-v2-base-code`, `BAAI/bge-reranker-base`, Ollama `qwen2.5-coder:1.5b` router, and embedded Qdrant via [`eval/benchmark_100_queries.py`](eval/benchmark_100_queries.py) and [`eval/benchmark_200_queries.py`](eval/benchmark_200_queries.py).
+Measured on this repository (**667** AST chunks across **54** indexed files and **515** symbols) using an **NVIDIA RTX 4050 Laptop GPU** (`jinaai/jina-embeddings-v2-base-code`, `BAAI/bge-reranker-base`), Ollama `qwen2.5-coder:1.5b` router, and embedded Qdrant, with **Neo4j offline** (structural graph traversal bypassed; structural queries fell back to lexical + semantic retrieval).
 
-> **Note:** **Neo4j was offline** during these runs (`bolt://localhost:7687` timed out), so the structural graph channel was bypassed and structural queries fell back to lexical + semantic retrieval.
+### Retrieval Effectiveness
 
-### Overall Retrieval & Latency
-
-| Metric | 100-Query Suite | 200-Query Suite |
+| Metric | [100-Query Suite](eval/benchmark_100_queries.py) | [200-Query Suite](eval/benchmark_200_queries.py) |
 |:--|:--:|:--:|
-| **Total Queries / Errors** | 100 / 0 (0.0%) | 200 (154 grounded, 40 OOD) / 0 (0.0%) |
 | **MRR (Mean Reciprocal Rank)** | **0.7398** | **0.5773** |
 | **Hit Rate @ 1** | **69.3%** | **51.30%** |
 | **Hit Rate @ 3** | **76.0%** | **61.04%** |
 | **Hit Rate @ 5** | **78.7%** | **65.58%** |
 | **Hit Rate @ 10** | **85.3%** | **72.08%** |
-| **Precision @ 1 / @ 5** | 0.6933 / 0.2667 | 0.5130 / 0.1636 |
-| **MAP (Mean Average Precision)** | 0.6817 | 0.5259 |
-| **NDCG @ 5 / @ 10** | 0.7348 / 0.7524 | 0.5861 / 0.5958 |
-| **OOD Rejection Accuracy** | **100.0%** | **97.50%** (39/40) |
-| **Latency (Mean / P50)** | 886.93 ms / **673.60 ms** | 724.54 ms / **705.86 ms** |
-| **Latency (P90 / P95 / P99)** | 712.54 / 731.30 / 18104.65 ms | 764.20 / 791.16 / 838.26 ms |
-| **Latency (Min / Max)** | 0.02 ms / 18126.72 ms | 8.69 ms / 19113.39 ms |
-
-*(The `18–19 s` max latency occurs on the first query due to cold model warmup; steady-state P50–P95 retrieval + reranking runs in `~670–790 ms`.)*
+| **Precision @ 1 / @ 5** | **0.6933 / 0.2667** | **0.5130 / 0.1636** |
+| **MAP (Mean Average Precision)** | **0.6817** | **0.5259** |
+| **NDCG @ 5 / @ 10** | **0.7348 / 0.7524** | **0.5861 / 0.5958** |
+| **OOD Rejection Accuracy** | **100.0%** | **97.50% (39/40)** |
+| **Pipeline Errors / Crashes** | **0 (0.0%)** | **0 (0.0%)** |
 
 ### Category Breakdown
 
-**100-Query Suite**
+**100-Query Suite** ([`eval/benchmark_100_results.json`](eval/benchmark_100_results.json)):
 
 | Category | Count | Hit@1 | Hit@5 | MRR | Rejection | Mean Latency |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -197,7 +189,7 @@ Measured locally on this repository (**667 chunks**, **54 indexed files**, **515
 | `negative` | 15 | — | — | — | 100.0% | 629.2 ms |
 | `edge_case` | 15 | 20.0% | 60.0% | 0.380 | 66.7% | 539.4 ms |
 
-**200-Query Suite**
+**200-Query Suite** ([`eval/benchmark_200_results.json`](eval/benchmark_200_results.json)):
 
 | Category | Count | Hit@1 | Hit@5 | Hit@10 | MRR | Rejection | Mean Latency |
 |:--|--:|--:|--:|--:|--:|--:|--:|
@@ -207,11 +199,14 @@ Measured locally on this repository (**667 chunks**, **54 indexed files**, **515
 | `negative` | 40 | — | — | — | — | 97.5% | 541.8 ms |
 | `edge_case` | 40 | 45.0% | 52.5% | 57.5% | 0.496 | 15.0% | 700.3 ms |
 
-### Indexing & Test Suite Measurements
+### Measured Latency & Throughput
 
-- **Symbol table build**: `0.007–0.021 s` (`515` symbols across `54` files, `667` chunks)
-- **Jina GPU embedding (`667` chunks)**: `~9 s` (`21` batches on RTX 4050 CUDA)
-- **Offline unit & integration tests**: `251 passed in 2.53s` across `23` mocked test modules
+| Stage | Measured Timing | Notes |
+|:--|:--:|:--|
+| **Symbol Table Load** | **0.007–0.021 s** | `515` symbols / `667` chunks across `54` indexed files |
+| **Jina GPU Embedding (667 chunks)** | **~9.6 s** | `21` batches on RTX 4050 (`jinaai/jina-embeddings-v2-base-code`) |
+| **100-Query Retrieval + Reranking** | **673.60 ms P50 / 731.30 ms P95** | Mean `886.93 ms` (max `18126.72 ms` on cold first-query warmup) |
+| **200-Query Retrieval + Reranking** | **705.86 ms P50 / 791.16 ms P95** | Mean `724.54 ms`, P99 `838.26 ms` (max `19113.39 ms` cold warmup) |
 
 ### Configured Ablation Matrix
 

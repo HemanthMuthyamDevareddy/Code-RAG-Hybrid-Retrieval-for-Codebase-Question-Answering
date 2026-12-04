@@ -1,0 +1,5382 @@
+{
+  "timestamp": 1796355575.2467196,
+  "summary": {
+    "total_queries": 200,
+    "grounded_queries": 154,
+    "negative_queries": 40,
+    "pipeline_errors": 0,
+    "hit_at_1": 0.512987012987013,
+    "hit_at_3": 0.6103896103896104,
+    "hit_at_5": 0.6558441558441559,
+    "hit_at_10": 0.7207792207792207,
+    "mrr": 0.5773262812223852,
+    "precision_at_1": 0.512987012987013,
+    "precision_at_5": 0.16363636363636339,
+    "map": 0.5259399430063229,
+    "ndcg_at_5": 0.5860694254331555,
+    "ndcg_at_10": 0.5957974002025417,
+    "rejection_rate": 0.975,
+    "mean_latency_ms": 724.5423535000373,
+    "median_latency_ms": 705.8559500001138,
+    "p90_latency_ms": 764.1962300004707,
+    "p95_latency_ms": 791.1553300000378,
+    "p99_latency_ms": 838.2594779997089
+  },
+  "query_results": [
+    {
+      "qid": "LEX_01",
+      "category": "lexical",
+      "query": "What arguments does create_embedder accept in src/embedders.py and how does it instantiate JinaLocalEmbedder vs VoyageEmbedder?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 19113.389900000584,
+      "error": null,
+      "retrieved_files": [
+        "src/embedders.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "create_embedder",
+        "embedding",
+        "build_embedding_text",
+        "EmbeddingConfig",
+        "JinaLocalConfig"
+      ]
+    },
+    {
+      "qid": "LEX_02",
+      "category": "lexical",
+      "query": "What fields and default values are defined in the CodeChunk dataclass in src/chunker.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 838.2819999997082,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "CodeChunk",
+        "build_embedding_text",
+        "variable_to_chunk",
+        "extract_chunks",
+        "class_to_chunks"
+      ]
+    },
+    {
+      "qid": "LEX_03",
+      "category": "lexical",
+      "query": "What is the implementation and formula of reciprocal_rank_fusion in src/retrieval/fusion.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 816.9523000005938,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/fusion.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "reciprocal_rank_fusion",
+        "retrieval",
+        "evaluate_query",
+        "compute_dcg",
+        "reciprocal_rank"
+      ]
+    },
+    {
+      "qid": "LEX_04",
+      "category": "lexical",
+      "query": "What uniqueness constraints and indexes are created in GraphStore.setup_schema in src/graph_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 791.9296000000031,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "setup_schema",
+        "graph_store.GraphStore.setup_schema"
+      ]
+    },
+    {
+      "qid": "LEX_05",
+      "category": "lexical",
+      "query": "What checks are performed by validate_citations in src/generation/citation_validator.py and what fields are in CitationCheck?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.9197207891481876,
+      "correct_rejection": false,
+      "latency_ms": 757.8222000001915,
+      "error": null,
+      "retrieved_files": [
+        "src/generation/citation_validator.py",
+        "src/config.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py"
+      ],
+      "retrieved_symbols": [
+        "validate_citations",
+        "generation",
+        "CitationCheck",
+        "EvidenceCheck",
+        "_find_chunk_by_file_and_symbol"
+      ]
+    },
+    {
+      "qid": "LEX_06",
+      "category": "lexical",
+      "query": "How does detect_artifact_type in src/chunker.py categorize files into source, test, or config?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 771.9214999997348,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "detect_artifact_type",
+        "chunking",
+        "extract_chunks",
+        "class_to_chunks",
+        "config_to_chunks"
+      ]
+    },
+    {
+      "qid": "LEX_07",
+      "category": "lexical",
+      "query": "What configuration attributes and type annotations are declared in VectorStoreConfig in src/config.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 263.57389999975567,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "VectorStoreConfig",
+        "AppConfig",
+        "ArtifactTypeConfig",
+        "SemanticConfig",
+        "LoggingConfig"
+      ]
+    },
+    {
+      "qid": "LEX_08",
+      "category": "lexical",
+      "query": "What does parse_file return when given an invalid or unparseable file in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 754.9811000008049,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "parse_file",
+        "parse_bytes",
+        "_extract_signature",
+        "extract_imports",
+        "_parser"
+      ]
+    },
+    {
+      "qid": "LEX_09",
+      "category": "lexical",
+      "query": "How does extract_candidates tokenize text and detect file paths in src/retrieval/candidate_extraction.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 761.6238000000521,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/candidate_extraction.py",
+        "eval/mine_issues.py",
+        "src/config.py",
+        "src/ingest.py",
+        "src/retrieval/candidate_extraction.py"
+      ],
+      "retrieved_symbols": [
+        "extract_candidates",
+        "extract_file_references",
+        "retrieval",
+        "resolve_call",
+        "detect_file_path"
+      ]
+    },
+    {
+      "qid": "LEX_10",
+      "category": "lexical",
+      "query": "What data structures are stored inside SymbolTable in src/symbol_table.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.25,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.43067655807339306,
+      "correct_rejection": false,
+      "latency_ms": 773.5408999997162,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/structural.py",
+        "src/symbol_table.py",
+        "src/symbol_table.py"
+      ],
+      "retrieved_symbols": [
+        "build_symbol_table",
+        "extract_candidates",
+        "structural_search",
+        "pick_best_guess",
+        "ResolutionResult"
+      ]
+    },
+    {
+      "qid": "LEX_11",
+      "category": "lexical",
+      "query": "What fields are contained in RoutePlan and RouteWeights in src/retrieval/router.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.16666666666666666,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 737.0922000000064,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/retrieval/candidate_extraction.py"
+      ],
+      "retrieved_symbols": [
+        "retrieval",
+        "RouterConfig",
+        "retrieval",
+        "router",
+        "symbol_hits"
+      ]
+    },
+    {
+      "qid": "LEX_12",
+      "category": "lexical",
+      "query": "What arguments does assemble_context take and what does AssembledContext return in src/retrieval/context_assembler.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 710.9958000000915,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "assemble_context",
+        "context_assembly",
+        "ContextAssemblyConfig",
+        "context_assembly",
+        "token_budget"
+      ]
+    },
+    {
+      "qid": "LEX_13",
+      "category": "lexical",
+      "query": "How is OllamaClient implemented and what timeout and retry logic does its generate method use in src/llm.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 702.6249000000462,
+      "error": null,
+      "retrieved_files": [
+        "src/llm.py",
+        "src/config.py",
+        "src/embedders.py",
+        "src/generation/generate.py",
+        "src/llm.py"
+      ],
+      "retrieved_symbols": [
+        "OllamaClient",
+        "method",
+        "VoyageEmbedder",
+        "generate",
+        "create_generation_llm"
+      ]
+    },
+    {
+      "qid": "LEX_14",
+      "category": "lexical",
+      "query": "What algorithm does compute_file_hash use to compute digests in src/ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 719.8502000001099,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/chunker.py",
+        "src/generation/citation_validator.py"
+      ],
+      "retrieved_symbols": [
+        "compute_file_hash",
+        "compute_dcg",
+        "compute_dcg",
+        "_make_chunk_id",
+        "_find_chunk_by_file_and_symbol"
+      ]
+    },
+    {
+      "qid": "LEX_15",
+      "category": "lexical",
+      "query": "What parameters are passed to rerank and what fields does RerankedResult contain in src/retrieval/reranker.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 716.6204999994079,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/reranker.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "rerank",
+        "retrieval",
+        "main",
+        "reciprocal_rank",
+        "retrieval.reranker.rerank"
+      ]
+    },
+    {
+      "qid": "LEX_16",
+      "category": "lexical",
+      "query": "How is GeminiClient implemented and how does it authenticate with google.genai in src/llm.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 704.4370000003255,
+      "error": null,
+      "retrieved_files": [
+        "src/llm.py",
+        ".env",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "GeminiClient",
+        ".env",
+        "jina_local",
+        "provider",
+        "base_url"
+      ]
+    },
+    {
+      "qid": "LEX_17",
+      "category": "lexical",
+      "query": "How does load_config merge YAML configuration with environment variable overrides in src/config.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 773.5771000006935,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "load_config",
+        "eval",
+        "project",
+        "retrieval",
+        "embedding"
+      ]
+    },
+    {
+      "qid": "LEX_18",
+      "category": "lexical",
+      "query": "What fields are stored in the CallEdge dataclass in src/graph_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.9047172294870751,
+      "correct_rejection": false,
+      "latency_ms": 743.6949000002642,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "CallEdge",
+        "GraphNode",
+        "confidence",
+        "caller_id",
+        "resolution"
+      ]
+    },
+    {
+      "qid": "LEX_19",
+      "category": "lexical",
+      "query": "How is the CLI command cmd_ask implemented and what arguments does it parse in cli.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 797.2356999998738,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "eval/manual_scoring.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_ask",
+        "main",
+        "cmd_chat",
+        "cmd_ingest",
+        "main"
+      ]
+    },
+    {
+      "qid": "LEX_20",
+      "category": "lexical",
+      "query": "What AST node types does extract_call_sites visit to identify call targets in src/parsing.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.5,
+      "correct_rejection": false,
+      "latency_ms": 794.2308000001503,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/ingest.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "node",
+        "resolve_call",
+        "extract_call_sites",
+        "extract_variables",
+        "parsing.ExtractedFunction.node"
+      ]
+    },
+    {
+      "qid": "LEX_21",
+      "category": "lexical",
+      "query": "How does pick_best_guess select the highest confidence symbol match in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 768.8360000001921,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/graph_store.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/lexical.py"
+      ],
+      "retrieved_symbols": [
+        "pick_best_guess",
+        "confidence",
+        "extract_candidates",
+        "symbol_hits",
+        "lexical_search"
+      ]
+    },
+    {
+      "qid": "LEX_22",
+      "category": "lexical",
+      "query": "What fields are declared in the CitationCheck dataclass in src/generation/citation_validator.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 763.3550000000469,
+      "error": null,
+      "retrieved_files": [
+        "src/generation/citation_validator.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "CitationCheck",
+        "GenerationConfig",
+        "AblationCombo",
+        "ArtifactTypeConfig",
+        "generation"
+      ]
+    },
+    {
+      "qid": "LEX_23",
+      "category": "lexical",
+      "query": "How does setup_logging configure console and file log formatters in src/logging_utils.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 663.45900000033,
+      "error": null,
+      "retrieved_files": [
+        "src/logging_utils.py",
+        "config.yaml",
+        "eval/run_eval.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "setup_logging",
+        "logging",
+        "logger",
+        "LoggingConfig",
+        "logging"
+      ]
+    },
+    {
+      "qid": "LEX_24",
+      "category": "lexical",
+      "query": "What parameters does VectorStore.search accept for similarity threshold and limit in src/vector_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 836.0297999997783,
+      "error": null,
+      "retrieved_files": [
+        "src/vector_store.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "search",
+        "evaluate_query",
+        "reciprocal_rank",
+        "vector_store.VectorStore.search",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "LEX_25",
+      "category": "lexical",
+      "query": "What exact instructions are contained in GENERATION_SYSTEM_PROMPT in src/generation/generate.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 816.2558000003628,
+      "error": null,
+      "retrieved_files": [
+        "src/generation/generate.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "GENERATION_SYSTEM_PROMPT",
+        "generation",
+        "build_embedding_text",
+        "reranker",
+        "lexical"
+      ]
+    },
+    {
+      "qid": "LEX_26",
+      "category": "lexical",
+      "query": "How does GroqClient format requests and headers for the Groq completions endpoint in src/llm.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 835.4392999999618,
+      "error": null,
+      "retrieved_files": [
+        "src/llm.py",
+        "cli.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "GroqClient",
+        "cmd_ask",
+        "evaluate_query",
+        "QueryResultMetrics",
+        "QueryResultMetrics"
+      ]
+    },
+    {
+      "qid": "LEX_27",
+      "category": "lexical",
+      "query": "What base URL and models are supported by OpenRouterClient in src/llm.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 764.4430999998804,
+      "error": null,
+      "retrieved_files": [
+        "src/llm.py",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "OpenRouterClient",
+        "llm",
+        "RouterLLMConfig",
+        "base_url",
+        "router"
+      ]
+    },
+    {
+      "qid": "LEX_28",
+      "category": "lexical",
+      "query": "What fields are defined in ExtractedFunction in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 742.8102000003491,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "ExtractedFunction",
+        "extract_functions_and_classes",
+        "_extract_signature",
+        "extract_variables",
+        "parsing.ExtractedFunction"
+      ]
+    },
+    {
+      "qid": "LEX_29",
+      "category": "lexical",
+      "query": "What attributes does ExtractedClass record regarding base classes and methods in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 732.6752999997552,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/chunker.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "ExtractedClass",
+        "class_to_chunks",
+        "extract_functions_and_classes",
+        "_extract_base_classes",
+        "ExtractedFunction"
+      ]
+    },
+    {
+      "qid": "LEX_30",
+      "category": "lexical",
+      "query": "What information does ExtractedVariable capture about variable assignments in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 719.6545999995578,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "ExtractedVariable",
+        "extract_variables",
+        "extract_variable_usages",
+        "extract_local_type_map",
+        "_parser"
+      ]
+    },
+    {
+      "qid": "LEX_31",
+      "category": "lexical",
+      "query": "What is the structure of VariableUsage and what action types are supported in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 721.258200000193,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "VariableUsage",
+        "extract_variable_usages",
+        "_parser",
+        "PY_LANGUAGE",
+        "extract_variables"
+      ]
+    },
+    {
+      "qid": "LEX_32",
+      "category": "lexical",
+      "query": "How is confidence_score calculated based on exact name and file scope match in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 721.6229999994539,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py",
+        "src/graph_store.py",
+        "src/retrieval/candidate_extraction.py"
+      ],
+      "retrieved_symbols": [
+        "confidence_score",
+        "_find_chunk_by_file_and_symbol",
+        "symbol_ok",
+        "confidence",
+        "extract_candidates"
+      ]
+    },
+    {
+      "qid": "LEX_33",
+      "category": "lexical",
+      "query": "What parameters are passed to build_generation_prompt in src/generation/generate.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 700.2827999995134,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "cli.py",
+        "cli.py",
+        "src/chunker.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "generation",
+        "cmd_ask",
+        "cmd_ingest",
+        "build_embedding_text",
+        "_build_ablation_combos"
+      ]
+    },
+    {
+      "qid": "LEX_34",
+      "category": "lexical",
+      "query": "How does append_jsonl write JSON records safely to an audit log file in src/logging_utils.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 709.7235999999612,
+      "error": null,
+      "retrieved_files": [
+        "src/logging_utils.py",
+        "eval/manual_scoring.py",
+        "eval/mine_issues.py"
+      ],
+      "retrieved_symbols": [
+        "append_jsonl",
+        "load_log_entries",
+        "mine_issues",
+        "logging_utils.append_jsonl",
+        "eval.manual_scoring.load_log_entries"
+      ]
+    },
+    {
+      "qid": "LEX_35",
+      "category": "lexical",
+      "query": "What attributes are returned in AnswerResult including citations and latency in src/pipeline.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 694.6483000001535,
+      "error": null,
+      "retrieved_files": [
+        "src/pipeline.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "AnswerResult",
+        "evaluate_query",
+        "QueryResultMetrics",
+        "is_correct_rejection",
+        "qid"
+      ]
+    },
+    {
+      "qid": "LEX_36",
+      "category": "lexical",
+      "query": "How does tokenize split camelCase, snake_case, and dotted identifiers in src/retrieval/candidate_extraction.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 654.9404000006689,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/candidate_extraction.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/config.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "tokenize",
+        "retrieval",
+        "_estimate_tokens",
+        "retrieval",
+        "_extract_base_classes"
+      ]
+    },
+    {
+      "qid": "LEX_37",
+      "category": "lexical",
+      "query": "How does detect_file_path check if a query token refers to an indexed file path in src/retrieval/candidate_extraction.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 685.3858000004038,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/candidate_extraction.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "detect_file_path",
+        "evaluate_query",
+        "retrieved_files",
+        "retrieval.candidate_extraction.detect_file_path",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "LEX_38",
+      "category": "lexical",
+      "query": "What properties are defined in the GraphNode dataclass in src/graph_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.8529278650606567,
+      "correct_rejection": false,
+      "latency_ms": 673.2523000000583,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "GraphNode",
+        "CallEdge",
+        "resolution",
+        "labels",
+        "end_line"
+      ]
+    },
+    {
+      "qid": "LEX_39",
+      "category": "lexical",
+      "query": "How does build_embedding_text combine symbol signature, docstring, and code body in src/chunker.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 696.9011000001046,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "build_embedding_text",
+        "variable_to_chunk",
+        "function_to_chunk",
+        "CodeChunk",
+        "extract_chunks"
+      ]
+    },
+    {
+      "qid": "LEX_40",
+      "category": "lexical",
+      "query": "What fields does ResolutionResult provide when resolving a symbol in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 694.869099999778,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/graph_store.py",
+        "src/ingest.py",
+        "src/ingest.py",
+        "src/retrieval/candidate_extraction.py"
+      ],
+      "retrieved_symbols": [
+        "ResolutionResult",
+        "resolution",
+        "build_symbol_table",
+        "resolve_call",
+        "extract_candidates"
+      ]
+    },
+    {
+      "qid": "STR_01",
+      "category": "structural",
+      "query": "What functions call GraphStore._batch_run to execute UNWIND Cypher batches?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.9197207891481876,
+      "correct_rejection": false,
+      "latency_ms": 704.4575999998415,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "eval/benchmark_200_queries.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "_batch_run",
+        "main",
+        "add_call_edges_batch",
+        "graph_store.GraphStore._batch_run",
+        "eval.benchmark_200_queries.main"
+      ]
+    },
+    {
+      "qid": "STR_02",
+      "category": "structural",
+      "query": "Trace all internal and external functions invoked by ingest_repo in src/ingest.py.",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 685.5322000001252,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "ingest_repo",
+        "ingest.ingest_repo"
+      ]
+    },
+    {
+      "qid": "STR_03",
+      "category": "structural",
+      "query": "Which classes inherit from the abstract Embedder base class in src/embedders.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 677.4874000002455,
+      "error": null,
+      "retrieved_files": [
+        "src/embedders.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "Embedder",
+        "build_embedding_text",
+        "CodeChunk",
+        "class_to_chunks",
+        "EmbeddingConfig"
+      ]
+    },
+    {
+      "qid": "STR_04",
+      "category": "structural",
+      "query": "What components call GraphStore.get_callers to discover incoming call edges?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 672.9126000000178,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "get_callers",
+        "CallEdge",
+        "confidence",
+        "caller_id",
+        "callee_id"
+      ]
+    },
+    {
+      "qid": "STR_05",
+      "category": "structural",
+      "query": "What methods in GraphStore would be impacted if GraphStore._run changed its exception handling?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.6240505200038379,
+      "correct_rejection": false,
+      "latency_ms": 693.0751999998392,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "add_hierarchy_edges",
+        "_batch_run",
+        "close",
+        "is_available",
+        "_run"
+      ]
+    },
+    {
+      "qid": "STR_06",
+      "category": "structural",
+      "query": "Where is reciprocal_rank_fusion called in Pipeline.ask to combine retrieval streams?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.8772153153380493,
+      "correct_rejection": false,
+      "latency_ms": 95.35040000082518,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/fusion.py",
+        "config.yaml",
+        "src/config.py",
+        "src/pipeline.py"
+      ],
+      "retrieved_symbols": [
+        "reciprocal_rank_fusion",
+        "retrieval",
+        "retrieval",
+        "ask",
+        "retrieval.fusion.reciprocal_rank_fusion"
+      ]
+    },
+    {
+      "qid": "STR_07",
+      "category": "structural",
+      "query": "Which classes inherit from LLMClient across the provider implementations in src/llm.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 684.4328000006499,
+      "error": null,
+      "retrieved_files": [
+        "src/llm.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "LLMClient",
+        "RouterLLMConfig",
+        "LLMConfig",
+        "GenerationLLMConfig",
+        "EmbeddingConfig"
+      ]
+    },
+    {
+      "qid": "STR_08",
+      "category": "structural",
+      "query": "What storage and client instances are initialized in Pipeline.__init__ in src/pipeline.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 719.0186000007088,
+      "error": null,
+      "retrieved_files": [
+        "src/pipeline.py",
+        "cli.py"
+      ],
+      "retrieved_symbols": [
+        "__init__",
+        "cmd_ingest",
+        "pipeline.Pipeline.__init__",
+        "cli.cmd_ingest"
+      ]
+    },
+    {
+      "qid": "STR_09",
+      "category": "structural",
+      "query": "What functions invoke resolve_call during call graph construction in src/ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 713.7818999999581,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "cli.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "resolve_call",
+        "cmd_ingest",
+        "CallEdge",
+        "resolution",
+        "caller_id"
+      ]
+    },
+    {
+      "qid": "STR_10",
+      "category": "structural",
+      "query": "Where is validate_citations invoked within the end-to-end question answering flow in src/pipeline.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 29.93659999992815,
+      "error": null,
+      "retrieved_files": [
+        "src/generation/citation_validator.py"
+      ],
+      "retrieved_symbols": [
+        "validate_citations",
+        "generation.citation_validator.validate_citations"
+      ]
+    },
+    {
+      "qid": "STR_11",
+      "category": "structural",
+      "query": "What functions does cmd_ask in cli.py call to initialize the pipeline and retrieve an answer?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 693.7900999992053,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "eval/run_eval.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_ask",
+        "cmd_chat",
+        "main",
+        "cmd_ingest",
+        "evaluate_single"
+      ]
+    },
+    {
+      "qid": "STR_12",
+      "category": "structural",
+      "query": "What deletion methods are exposed by VectorStore for purging vectors in src/vector_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.07692307692307693,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 694.3477999993775,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "vector_store",
+        "vector_store",
+        "clear_all",
+        "delete_file_subgraph",
+        "get_class_methods"
+      ]
+    },
+    {
+      "qid": "STR_13",
+      "category": "structural",
+      "query": "Where is extract_variables called in src/ingest.py to catalog module-level variables?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 46.934300000430085,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_variables",
+        "module",
+        "parsing.extract_variables",
+        "parsing.ImportInfo.module"
+      ]
+    },
+    {
+      "qid": "STR_14",
+      "category": "structural",
+      "query": "What functions does structural_search call on GraphStore in src/retrieval/structural.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 680.2799999995841,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/structural.py",
+        "config.yaml",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "structural_search",
+        "retrieval",
+        "get_callers",
+        "get_callees",
+        "__init__"
+      ]
+    },
+    {
+      "qid": "STR_15",
+      "category": "structural",
+      "query": "What functions write or update chunks_cache.json during ingestion in src/ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 721.7694000000847,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_ingest",
+        "config_to_chunks",
+        "extract_chunks",
+        "function_to_chunk",
+        "_make_chunk_id"
+      ]
+    },
+    {
+      "qid": "STR_16",
+      "category": "structural",
+      "query": "What methods on GraphStore are called by assemble_context in src/retrieval/context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.25,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.43067655807339306,
+      "correct_rejection": false,
+      "latency_ms": 94.11890000046697,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "config.yaml",
+        "src/config.py",
+        "src/retrieval/context_assembler.py"
+      ],
+      "retrieved_symbols": [
+        "methods",
+        "retrieval",
+        "retrieval",
+        "assemble_context",
+        "parsing.ExtractedClass.methods"
+      ]
+    },
+    {
+      "qid": "STR_17",
+      "category": "structural",
+      "query": "Where is create_generation_llm called to initialize the model generator in src/pipeline.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 21.696499999961816,
+      "error": null,
+      "retrieved_files": [
+        "src/llm.py"
+      ],
+      "retrieved_symbols": [
+        "create_generation_llm",
+        "llm.create_generation_llm"
+      ]
+    },
+    {
+      "qid": "STR_18",
+      "category": "structural",
+      "query": "What AST visitor functions does build_symbol_table invoke to extract symbols in src/ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 731.410300000789,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "build_symbol_table",
+        "extract_functions_and_classes",
+        "extract_variables",
+        "ingest.build_symbol_table",
+        "parsing.extract_functions_and_classes"
+      ]
+    },
+    {
+      "qid": "STR_19",
+      "category": "structural",
+      "query": "Where is the rerank function invoked during retrieval candidate ranking in src/pipeline.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 76.98359999994864,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/reranker.py",
+        "config.yaml",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "rerank",
+        "retrieval",
+        "retrieval",
+        "retrieval.reranker.rerank",
+        "config.retrieval"
+      ]
+    },
+    {
+      "qid": "STR_20",
+      "category": "structural",
+      "query": "What methods does GraphStore.get_blast_radius call to compute upstream affected nodes?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.1,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 774.0082000000257,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "methods",
+        "ndcg_at_10",
+        "ndcg_at_5",
+        "ndcg_at_10",
+        "ndcg_at_5"
+      ]
+    },
+    {
+      "qid": "STR_21",
+      "category": "structural",
+      "query": "What methods in GraphStore use the UNWIND Cypher parameter to batch node and edge creation?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.7122630665145961,
+      "correct_rejection": false,
+      "latency_ms": 742.1358999999939,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "add_hierarchy_edges_batch",
+        "_batch_run",
+        "add_chunk_nodes_batch",
+        "add_inherits_edges_batch",
+        "add_call_edges_batch"
+      ]
+    },
+    {
+      "qid": "STR_22",
+      "category": "structural",
+      "query": "Where is extract_local_type_map called in src/ingest.py to map variable names to class types?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 50.0728999995772,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_local_type_map",
+        "names",
+        "parsing.extract_local_type_map",
+        "parsing.ImportInfo.names"
+      ]
+    },
+    {
+      "qid": "STR_23",
+      "category": "structural",
+      "query": "What methods on QdrantClient are invoked inside VectorStore in src/vector_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 743.1373999997959,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/benchmark_200_queries.py",
+        "src/config.py",
+        "src/embedders.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "vector_store",
+        "evaluate_query",
+        "VectorStoreConfig",
+        "ColBERTLocalEmbedder",
+        "get_class_methods"
+      ]
+    },
+    {
+      "qid": "STR_24",
+      "category": "structural",
+      "query": "What functions does semantic_search invoke to embed queries and search vectors in src/retrieval/semantic.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 726.6021000004912,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/semantic.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "semantic_search",
+        "retrieval",
+        "evaluate_query",
+        "retrieval.semantic.semantic_search",
+        "config.retrieval"
+      ]
+    },
+    {
+      "qid": "STR_25",
+      "category": "structural",
+      "query": "What functions in src/parsing.py call parse_bytes to parse Python source code into tree-sitter AST?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 717.2620000001189,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "parse_bytes",
+        "get_parser",
+        "parse_file",
+        "extract_call_sites",
+        "extract_imports"
+      ]
+    },
+    {
+      "qid": "STR_26",
+      "category": "structural",
+      "query": "What functions invoke get_parser to obtain a tree-sitter Parser instance in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 698.3948000006421,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "get_parser",
+        "parse_bytes",
+        "parse_file",
+        "_extract_signature",
+        "_parser"
+      ]
+    },
+    {
+      "qid": "STR_27",
+      "category": "structural",
+      "query": "Where is config_to_chunks called during repository indexing in src/ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 26.924800000415416,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "config_to_chunks",
+        "chunker.config_to_chunks"
+      ]
+    },
+    {
+      "qid": "STR_28",
+      "category": "structural",
+      "query": "Where is variable_to_chunk called when converting variables to searchable chunks in src/chunker.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 39.20459999972081,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/retrieval/context_assembler.py"
+      ],
+      "retrieved_symbols": [
+        "variable_to_chunk",
+        "chunks",
+        "chunker.variable_to_chunk",
+        "retrieval.context_assembler.AssembledContext.chunks"
+      ]
+    },
+    {
+      "qid": "STR_29",
+      "category": "structural",
+      "query": "What resources does Pipeline.close release on vector_store and graph_store in src/pipeline.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 711.8430000000444,
+      "error": null,
+      "retrieved_files": [
+        "src/pipeline.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "close",
+        "evaluate_query",
+        "evaluate_query",
+        "pipeline.Pipeline.close",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "STR_30",
+      "category": "structural",
+      "query": "Where is lexical_search called inside Pipeline.ask in src/pipeline.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.6309297535714575,
+      "correct_rejection": false,
+      "latency_ms": 48.24400000052265,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/lexical.py",
+        "src/pipeline.py"
+      ],
+      "retrieved_symbols": [
+        "lexical_search",
+        "ask",
+        "retrieval.lexical.lexical_search",
+        "pipeline.Pipeline.ask"
+      ]
+    },
+    {
+      "qid": "STR_31",
+      "category": "structural",
+      "query": "Where is extract_imports called during AST ingestion pass 1 in src/ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 25.974000000132946,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_imports",
+        "parsing.extract_imports"
+      ]
+    },
+    {
+      "qid": "STR_32",
+      "category": "structural",
+      "query": "Where is extract_variable_usages called in pass 2 of ingest_repo in src/ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 49.426499999754014,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_variable_usages",
+        "parsing.extract_variable_usages"
+      ]
+    },
+    {
+      "qid": "STR_33",
+      "category": "structural",
+      "query": "What functions call add_variable_edges_batch in src/graph_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 697.6302999992186,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "add_variable_edges_batch",
+        "caller_id",
+        "callee_id",
+        "resolution",
+        "line"
+      ]
+    },
+    {
+      "qid": "STR_34",
+      "category": "structural",
+      "query": "What Cypher query does GraphStore.delete_file_subgraph execute to remove obsolete file subgraphs?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.5,
+      "correct_rejection": false,
+      "latency_ms": 706.3941000005798,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "query",
+        "file_path",
+        "delete_file_subgraph",
+        "_batch_run",
+        "_run"
+      ]
+    },
+    {
+      "qid": "STR_35",
+      "category": "structural",
+      "query": "What functions call get_variable_dependents in src/retrieval/structural.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 714.7877000006702,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/config.py",
+        "src/graph_store.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "get_variable_dependents",
+        "retrieval",
+        "logger",
+        "extract_variables",
+        "extract_variable_usages"
+      ]
+    },
+    {
+      "qid": "STR_36",
+      "category": "structural",
+      "query": "What components call get_class_methods in src/retrieval/context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 727.5981000002503,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "get_class_methods",
+        "retrieval",
+        "class_to_chunks",
+        "ContextAssemblyConfig",
+        "FusionConfig"
+      ]
+    },
+    {
+      "qid": "STR_37",
+      "category": "structural",
+      "query": "What methods does cmd_chat in cli.py call to maintain conversation history in a loop?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.6309297535714575,
+      "correct_rejection": false,
+      "latency_ms": 733.9611999996123,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "cli.py"
+      ],
+      "retrieved_symbols": [
+        "methods",
+        "cmd_chat",
+        "main",
+        "cmd_ask",
+        "cmd_ingest"
+      ]
+    },
+    {
+      "qid": "STR_38",
+      "category": "structural",
+      "query": "What functions call SymbolTable.remove_file when files are deleted in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 714.3061999995552,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/generation/citation_validator.py",
+        "src/graph_store.py",
+        "src/ingest.py",
+        "src/symbol_table.py"
+      ],
+      "retrieved_symbols": [
+        "remove_file",
+        "_find_chunk_by_file_and_symbol",
+        "clear_all",
+        "build_symbol_table",
+        "confidence_score"
+      ]
+    },
+    {
+      "qid": "STR_39",
+      "category": "structural",
+      "query": "Where is pick_best_guess called during call site linking in src/ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 24.011500000597152,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py"
+      ],
+      "retrieved_symbols": [
+        "pick_best_guess",
+        "symbol_table.pick_best_guess"
+      ]
+    },
+    {
+      "qid": "STR_40",
+      "category": "structural",
+      "query": "What callers invoke add_call_edges_batch in src/graph_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 705.1346999996895,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "add_call_edges_batch",
+        "CallEdge",
+        "caller_id",
+        "callee_id",
+        "line"
+      ]
+    },
+    {
+      "qid": "SEM_01",
+      "category": "semantic",
+      "query": "How does citation verification compare generated claims against retrieved context in citation_validator.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.6309297535714575,
+      "correct_rejection": false,
+      "latency_ms": 705.3177999996478,
+      "error": null,
+      "retrieved_files": [
+        "eval/run_eval.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py"
+      ],
+      "retrieved_symbols": [
+        "evaluate_single",
+        "validate_citations",
+        "EvidenceCheck",
+        "CitationCheck",
+        "all_valid"
+      ]
+    },
+    {
+      "qid": "SEM_02",
+      "category": "semantic",
+      "query": "How does the two-pass AST indexing architecture resolve cross-file calls by separating symbol definition from call site linking in ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 732.0673000003808,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "cli.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "resolve",
+        "cmd_ask",
+        "add_hierarchy_edges",
+        "add_call_edge",
+        "add_call_edges_batch"
+      ]
+    },
+    {
+      "qid": "SEM_03",
+      "category": "semantic",
+      "query": "How does reciprocal rank fusion combine disparate rank positions from lexical, dense vector, and graph search without score normalization in fusion.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 704.7686999994767,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "fusion",
+        "evaluate_query",
+        "compute_dcg",
+        "reciprocal_rank",
+        "config.RetrievalConfig.fusion"
+      ]
+    },
+    {
+      "qid": "SEM_04",
+      "category": "semantic",
+      "query": "How does the query router determine the relative weights for lexical, semantic, and structural retrieval paths in router.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.1,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 692.851900000278,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "retrieval",
+        "lexical",
+        "router",
+        "semantic",
+        "router"
+      ]
+    },
+    {
+      "qid": "SEM_05",
+      "category": "semantic",
+      "query": "How does the cross-encoder reranker compute joint query-chunk attention scores to filter irrelevant candidates in reranker.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 690.3746999996656,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "reranker",
+        "main",
+        "config.RetrievalConfig.reranker",
+        "eval.benchmark_100_queries.main"
+      ]
+    },
+    {
+      "qid": "SEM_06",
+      "category": "semantic",
+      "query": "How does AST chunking in chunker.py split oversized classes by method while preserving class signatures and docstrings?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.5,
+      "correct_rejection": false,
+      "latency_ms": 686.610899999323,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "chunking",
+        "class_to_chunks",
+        "extract_chunks",
+        "function_to_chunk",
+        "build_embedding_text"
+      ]
+    },
+    {
+      "qid": "SEM_07",
+      "category": "semantic",
+      "query": "How does context assembly organize chunks by file hierarchy while respecting the token budget soft ceiling in context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 681.3415000005989,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "config.yaml",
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "context_assembly",
+        "chunking",
+        "class_to_chunks",
+        "build_embedding_text"
+      ]
+    },
+    {
+      "qid": "SEM_08",
+      "category": "semantic",
+      "query": "How are variable read and write operations extracted from syntax trees and represented as graph edges in Neo4j?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.125,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 688.1459000005634,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "CallEdge",
+        "GraphNode",
+        "line",
+        "id",
+        "labels"
+      ]
+    },
+    {
+      "qid": "SEM_09",
+      "category": "semantic",
+      "query": "How does the symbol table disambiguate method calls when multiple classes declare the same method name using import context in symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.8529278650606567,
+      "correct_rejection": false,
+      "latency_ms": 677.1108000002641,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "src/ingest.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/symbol_table.py",
+        "src/symbol_table.py"
+      ],
+      "retrieved_symbols": [
+        "resolve_call",
+        "build_symbol_table",
+        "extract_candidates",
+        "pick_best_guess",
+        "confidence_score"
+      ]
+    },
+    {
+      "qid": "SEM_10",
+      "category": "semantic",
+      "query": "How are non-code configuration files like YAML parsed into structural chunks with dotted key paths in chunker.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.1111111111111111,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 671.0486000001765,
+      "error": null,
+      "retrieved_files": [
+        "tests/test_parsing.py",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "parsed",
+        "eval",
+        "chunking",
+        "retrieval",
+        "generation"
+      ]
+    },
+    {
+      "qid": "SEM_11",
+      "category": "semantic",
+      "query": "How does incremental ingestion use SHA256 content hashes to skip re-chunking and re-embedding unmodified files in ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.08333333333333333,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 676.9673999997394,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "cli.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "chunking",
+        "cmd_ingest",
+        "embedding",
+        "_make_chunk_id",
+        "build_embedding_text"
+      ]
+    },
+    {
+      "qid": "SEM_12",
+      "category": "semantic",
+      "query": "How does the system support ColBERT late-interaction multi-vector representations in embedders.py and vector_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.25,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.43067655807339306,
+      "correct_rejection": false,
+      "latency_ms": 694.9382000002515,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "src/config.py",
+        "src/embedders.py",
+        "src/embedders.py"
+      ],
+      "retrieved_symbols": [
+        "vector_store",
+        "embedding",
+        "colbert_local",
+        "ColBERTLocalEmbedder",
+        "Embedder"
+      ]
+    },
+    {
+      "qid": "SEM_13",
+      "category": "semantic",
+      "query": "How are multi-hop call graph traversals bounded by depth and confidence thresholds in graph_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.14285714285714285,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 679.1363000002093,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "eval/benchmark_200_queries.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "confidence",
+        "compute_dcg",
+        "CallEdge",
+        "caller_id",
+        "line"
+      ]
+    },
+    {
+      "qid": "SEM_14",
+      "category": "semantic",
+      "query": "How does the multi-turn interactive chat loop maintain conversation history across user prompts in cli.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 694.8865000003934,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "cmd_chat",
+        "main",
+        "cmd_ingest",
+        "cmd_ask",
+        "logging"
+      ]
+    },
+    {
+      "qid": "SEM_15",
+      "category": "semantic",
+      "query": "How are source files, test files, and documentation classified to prioritize primary code chunks in chunker.py and context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 709.9637000001167,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/retrieval/context_assembler.py"
+      ],
+      "retrieved_symbols": [
+        "build_embedding_text",
+        "CodeChunk",
+        "class_to_chunks",
+        "extract_chunks",
+        "assemble_context"
+      ]
+    },
+    {
+      "qid": "SEM_16",
+      "category": "semantic",
+      "query": "How does the knowledge graph represent external unresolved third-party library calls without cluttering internal symbol tables in graph_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.25,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.5012658353418871,
+      "correct_rejection": false,
+      "latency_ms": 708.4046999998463,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "CallEdge",
+        "resolution",
+        "qualified_name",
+        "add_call_edge",
+        "add_call_edges_batch"
+      ]
+    },
+    {
+      "qid": "SEM_17",
+      "category": "semantic",
+      "query": "How are JSON prompt traces and query latency metrics logged to disk in logging_utils.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 688.4275000002162,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "query",
+        "logging",
+        "main",
+        "QueryResultMetrics",
+        "latency_ms"
+      ]
+    },
+    {
+      "qid": "SEM_18",
+      "category": "semantic",
+      "query": "How are type annotations on local variables extracted to resolve polymorphic method invocations in parsing.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.6309297535714575,
+      "correct_rejection": false,
+      "latency_ms": 690.7635999996273,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "resolve_call",
+        "extract_local_type_map",
+        "extract_variable_usages",
+        "extract_variables",
+        "ingest.resolve_call"
+      ]
+    },
+    {
+      "qid": "SEM_19",
+      "category": "semantic",
+      "query": "How does the generation prompt instruct the LLM to format citations and structured evidence in generate.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 683.5685000005469,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "cli.py",
+        "eval/manual_scoring.py",
+        "eval/run_eval.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "generation",
+        "cmd_ask",
+        "score_entry",
+        "evaluate_single",
+        "build_embedding_text"
+      ]
+    },
+    {
+      "qid": "SEM_20",
+      "category": "semantic",
+      "query": "How does the pipeline gracefully degrade when the Neo4j graph database is unreachable in pipeline.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 686.7567999997846,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "graph_db",
+        "main",
+        "config.graph_db",
+        "eval.benchmark_100_queries.main"
+      ]
+    },
+    {
+      "qid": "SEM_21",
+      "category": "semantic",
+      "query": "How are Python decorators extracted from AST nodes and associated with function definitions in parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 671.3336000002528,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_functions_and_classes",
+        "extract_imports",
+        "ExtractedFunction",
+        "extract_call_sites",
+        "parsing.extract_functions_and_classes"
+      ]
+    },
+    {
+      "qid": "SEM_22",
+      "category": "semantic",
+      "query": "What heuristic routing rules apply when an LLM router is disabled or returns an invalid distribution in router.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.125,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 678.4146999998484,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "router",
+        "llm",
+        "RouterLLMConfig",
+        "router",
+        "strategy"
+      ]
+    },
+    {
+      "qid": "SEM_23",
+      "category": "semantic",
+      "query": "How does context assembly prevent truncation of individual function chunks while fitting within the token budget in context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 683.3348999998634,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "context_assembly",
+        "class_to_chunks",
+        "extract_chunks",
+        "build_embedding_text"
+      ]
+    },
+    {
+      "qid": "SEM_24",
+      "category": "semantic",
+      "query": "How are deterministic chunk identifiers computed from file paths and line ranges in chunker.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 701.4392999999473,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "_make_chunk_id",
+        "extract_chunks",
+        "function_to_chunk",
+        "build_embedding_text",
+        "config_to_chunks"
+      ]
+    },
+    {
+      "qid": "SEM_25",
+      "category": "semantic",
+      "query": "How does the symbol table perform tail matching for sub-qualified queries like Class.method in symbol_table.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 715.9861999998611,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/lexical.py",
+        "src/retrieval/structural.py",
+        "src/symbol_table.py",
+        "src/symbol_table.py"
+      ],
+      "retrieved_symbols": [
+        "extract_candidates",
+        "lexical_search",
+        "structural_search",
+        "pick_best_guess",
+        "confidence_score"
+      ]
+    },
+    {
+      "qid": "SEM_26",
+      "category": "semantic",
+      "query": "How does Qdrant handle payload filtering by file path when deleting or querying code chunks in vector_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 721.8002999998134,
+      "error": null,
+      "retrieved_files": [
+        "src/vector_store.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "payload",
+        "vector_store",
+        "evaluate_query",
+        "evaluate_query",
+        "file_path"
+      ]
+    },
+    {
+      "qid": "SEM_27",
+      "category": "semantic",
+      "query": "How are base classes extracted from tree-sitter class definition nodes in parsing.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.5,
+      "correct_rejection": false,
+      "latency_ms": 735.3767000004154,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "add_inherits_edge",
+        "add_hierarchy_edges",
+        "_extract_base_classes",
+        "extract_functions_and_classes",
+        "graph_store.GraphStore.add_inherits_edge"
+      ]
+    },
+    {
+      "qid": "SEM_28",
+      "category": "semantic",
+      "query": "How does JinaLocalEmbedder verify PyTorch CUDA availability and allocate GPU memory in embedders.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 744.6813000005932,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "main",
+        "config.embedding",
+        "eval.benchmark_100_queries.main"
+      ]
+    },
+    {
+      "qid": "SEM_29",
+      "category": "semantic",
+      "query": "How are test chunks deprioritized relative to production source code during context assembly in context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.5,
+      "correct_rejection": false,
+      "latency_ms": 721.6019000006781,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "config.yaml",
+        "src/retrieval/context_assembler.py",
+        "src/retrieval/context_assembler.py",
+        "src/retrieval/context_assembler.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "context_assembly",
+        "assemble_context",
+        "AssembledContext",
+        "chunk_ids"
+      ]
+    },
+    {
+      "qid": "SEM_30",
+      "category": "semantic",
+      "query": "How are docstrings cleaned and triple quotes stripped from syntax tree string literals in parsing.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.25,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.43067655807339306,
+      "correct_rejection": false,
+      "latency_ms": 675.1428999996278,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/config.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "build_embedding_text",
+        "docstring",
+        "include_docstring",
+        "_extract_docstring",
+        "extract_functions_and_classes"
+      ]
+    },
+    {
+      "qid": "SEM_31",
+      "category": "semantic",
+      "query": "How are function signatures extracted including typed parameters and return type annotations in parsing.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.6309297535714575,
+      "correct_rejection": false,
+      "latency_ms": 677.4605999999039,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "resolve_call",
+        "_extract_signature",
+        "extract_functions_and_classes",
+        "extract_local_type_map",
+        "ExtractedFunction"
+      ]
+    },
+    {
+      "qid": "SEM_32",
+      "category": "semantic",
+      "query": "How does discover_files prune virtual environment and cache directories using os.walk in ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 679.9119999996037,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "cli.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "discover_files",
+        "cmd_ingest",
+        "project",
+        "extract_chunks",
+        "add_hierarchy_edges_batch"
+      ]
+    },
+    {
+      "qid": "SEM_33",
+      "category": "semantic",
+      "query": "How are AST call sites mapped to caller chunks using line number interval overlap in ingest.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.25,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.43067655807339306,
+      "correct_rejection": false,
+      "latency_ms": 680.8587999994415,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/ingest.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "extract_chunks",
+        "start_line",
+        "_find_caller_chunk",
+        "resolve_call"
+      ]
+    },
+    {
+      "qid": "SEM_34",
+      "category": "semantic",
+      "query": "How does reciprocal rank fusion break ties and score candidates from multiple searchers in fusion.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 698.0899000000136,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "fusion",
+        "evaluate_query",
+        "reciprocal_rank",
+        "scores",
+        "evaluate_query"
+      ]
+    },
+    {
+      "qid": "SEM_35",
+      "category": "semantic",
+      "query": "How are configuration sections extracted from nested YAML mappings in chunker.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.1,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 678.9788000005501,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "chunking",
+        "vector_store",
+        "eval",
+        "retrieval",
+        "logging"
+      ]
+    },
+    {
+      "qid": "SEM_36",
+      "category": "semantic",
+      "query": "What logging format and handlers are used for timestamped console log messages in logging_utils.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.07692307692307693,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 569.0039000000979,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/run_eval.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "logging",
+        "logger",
+        "logging",
+        "log_level",
+        "mode"
+      ]
+    },
+    {
+      "qid": "SEM_37",
+      "category": "semantic",
+      "query": "How are relationship confidence filters applied in Cypher queries in graph_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 711.4008999997168,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "confidence",
+        "graph_store.CallEdge.confidence"
+      ]
+    },
+    {
+      "qid": "SEM_38",
+      "category": "semantic",
+      "query": "How are from-import statements distinguished from module import statements in tree-sitter AST in parsing.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.2,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163,
+      "correct_rejection": false,
+      "latency_ms": 692.4923999995372,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "module",
+        "add_imports_edge",
+        "add_imports_edges_batch",
+        "add_hierarchy_edges",
+        "extract_imports"
+      ]
+    },
+    {
+      "qid": "SEM_39",
+      "category": "semantic",
+      "query": "How does build_symbol_table load cached chunks from chunks_cache.json to avoid re-parsing on startup in ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 756.9977000002837,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "build_symbol_table",
+        "evaluate_query",
+        "ingest.build_symbol_table",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "SEM_40",
+      "category": "semantic",
+      "query": "How does the pipeline handle token budget overflow when retrieved context exceeds max_context_tokens in context_assembler.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 732.213899999806,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_chat",
+        "context_assembly",
+        "main",
+        "_estimate_tokens",
+        "cli.cmd_chat"
+      ]
+    },
+    {
+      "qid": "NEG_01",
+      "category": "negative",
+      "query": "Where is the LanceDB or Pinecone vector store backend adapter configured?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 745.3399999994872,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "vector_store",
+        "graph_db",
+        "embedding",
+        "VectorStoreConfig",
+        "vector_store"
+      ]
+    },
+    {
+      "qid": "NEG_02",
+      "category": "negative",
+      "query": "How does the tree-sitter parser handle incremental syntax tree re-parsing using ts_parser_parse_string_encoding diff edits?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 798.3684000000721,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "add_hierarchy_edges",
+        "build_symbol_table",
+        "graph_store.GraphStore.add_hierarchy_edges",
+        "ingest.build_symbol_table"
+      ]
+    },
+    {
+      "qid": "NEG_03",
+      "category": "negative",
+      "query": "Where is the BM25Okapi inverted index from the rank_bm25 package instantiated?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 747.7323000002798,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_ask",
+        "evaluate_query",
+        "reciprocal_rank",
+        "retrieved_symbols",
+        "cli.cmd_ask"
+      ]
+    },
+    {
+      "qid": "NEG_04",
+      "category": "negative",
+      "query": "How is the graph database clustered across Neo4j Causal Cluster core members with routing drivers?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 764.2897000005178,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "graph_db",
+        "is_available",
+        "_get_driver",
+        "_run",
+        "_batch_run"
+      ]
+    },
+    {
+      "qid": "NEG_05",
+      "category": "negative",
+      "query": "Where is the token streaming response handler using Server-Sent Events (SSE) or WebSockets implemented in the pipeline?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 8.689000000231317,
+      "error": null,
+      "retrieved_files": [
+        "src/pipeline.py"
+      ],
+      "retrieved_symbols": [
+        "response",
+        "pipeline.AnswerResult.response"
+      ]
+    },
+    {
+      "qid": "NEG_06",
+      "category": "negative",
+      "query": "How does the chunker parse and extract code cells and markdown outputs from Jupyter Notebook .ipynb files?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 745.488600000499,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "chunking",
+        "extract_chunks",
+        "variable_to_chunk",
+        "function_to_chunk",
+        "build_embedding_text"
+      ]
+    },
+    {
+      "qid": "NEG_07",
+      "category": "negative",
+      "query": "Where is the ONNX Runtime model quantization script for the BGE cross-encoder reranker?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 14.39479999953619,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "reranker",
+        "reranker",
+        "config.AblationCombo.reranker",
+        "config.RetrievalConfig.reranker"
+      ]
+    },
+    {
+      "qid": "NEG_08",
+      "category": "negative",
+      "query": "How does the citation validator calculate BLEU or ROUGE n-gram overlap between generated claims and retrieved chunks?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 724.3426000004547,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "evaluate_query",
+        "evaluate_query",
+        "retrieval.context_assembler.AssembledContext.chunks",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "NEG_09",
+      "category": "negative",
+      "query": "Where is the Cypher APOC path expansion procedure apoc.path.expandConfig called in GraphStore?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 9.085700000468933,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "path",
+        "config.VectorStoreConfig.path"
+      ]
+    },
+    {
+      "qid": "NEG_10",
+      "category": "negative",
+      "query": "Where is the multi-GPU PyTorch DistributedDataParallel (DDP) worker configured for Jina embedder?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 718.5724000000846,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "chunking",
+        "vector_store",
+        "graph_db",
+        "main"
+      ]
+    },
+    {
+      "qid": "NEG_11",
+      "category": "negative",
+      "query": "Where is the ChromaDB ephemeral client adapter initialized for unit testing?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 707.1576999996978,
+      "error": null,
+      "retrieved_files": [
+        ".env.example",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        ".env.example",
+        "graph_db",
+        "user_env",
+        "provider",
+        "_get_driver"
+      ]
+    },
+    {
+      "qid": "NEG_12",
+      "category": "negative",
+      "query": "How does the system extract Rust ASTs using tree-sitter-rust for Cargo projects?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 721.6047999991133,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "src/chunker.py",
+        "src/graph_store.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_ask",
+        "extract_chunks",
+        "add_hierarchy_edges",
+        "build_symbol_table",
+        "cli.cmd_ask"
+      ]
+    },
+    {
+      "qid": "NEG_13",
+      "category": "negative",
+      "query": "Where is the Milvus vector store client gRPC connection pool configured?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 702.4604999996882,
+      "error": null,
+      "retrieved_files": [
+        ".env",
+        ".env.example",
+        "config.yaml",
+        "config.yaml",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        ".env",
+        ".env.example",
+        "vector_store",
+        "graph_db",
+        "VectorStoreConfig"
+      ]
+    },
+    {
+      "qid": "NEG_14",
+      "category": "negative",
+      "query": "Where is Redis configured to cache intermediate Qdrant embedding vectors with TTL expiration?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 20.00910000060685,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "embedding",
+        "config.embedding",
+        "config.AppConfig.embedding"
+      ]
+    },
+    {
+      "qid": "NEG_15",
+      "category": "negative",
+      "query": "Show the FastAPI REST API route decorator for the /api/v1/search endpoint.",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 706.5280000006169,
+      "error": null,
+      "retrieved_files": [
+        "src/vector_store.py",
+        "cli.py",
+        "src/embedders.py",
+        "src/graph_store.py",
+        "src/llm.py"
+      ],
+      "retrieved_symbols": [
+        "search",
+        "cmd_ask",
+        "VoyageEmbedder",
+        "get_blast_radius",
+        "OpenRouterClient"
+      ]
+    },
+    {
+      "qid": "NEG_16",
+      "category": "negative",
+      "query": "How does the pipeline support OpenAI text-embedding-3-large embedding models?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 709.5835000000079,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "cli.py",
+        "cli.py"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "cmd_ask",
+        "cmd_chat",
+        "config.embedding",
+        "cli.cmd_ask"
+      ]
+    },
+    {
+      "qid": "NEG_17",
+      "category": "negative",
+      "query": "Where is the Celery worker task that runs nightly repository re-indexing in the background?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 703.4340000000157,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "main",
+        "cmd_ingest",
+        "cmd_ask",
+        "chunking",
+        "project"
+      ]
+    },
+    {
+      "qid": "NEG_18",
+      "category": "negative",
+      "query": "How does the tree-sitter grammar parse TypeScript interface declarations and generic types?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 693.2039000002987,
+      "error": null,
+      "retrieved_files": [
+        "src/embedders.py",
+        "src/graph_store.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "Embedder",
+        "add_hierarchy_edges",
+        "get_parser",
+        "extract_variable_usages",
+        "_extract_signature"
+      ]
+    },
+    {
+      "qid": "NEG_19",
+      "category": "negative",
+      "query": "Where is the Prometheus metrics scrape endpoint configured in src/logging_utils.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 715.3698000001896,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "logging",
+        "LoggingConfig",
+        "logging",
+        "graph_db",
+        "golden_set_path"
+      ]
+    },
+    {
+      "qid": "NEG_20",
+      "category": "negative",
+      "query": "How does the system compute HyDE (Hypothetical Document Embeddings) to expand search queries?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 770.2755999998772,
+      "error": null,
+      "retrieved_files": [
+        "src/vector_store.py",
+        "cli.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "search",
+        "cmd_ask",
+        "compute_dcg",
+        "evaluate_query",
+        "compute_dcg"
+      ]
+    },
+    {
+      "qid": "NEG_21",
+      "category": "negative",
+      "query": "Where is the FAISS IndexIVFFlat vector index fallback implemented?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 759.911999999531,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_200_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/embedders.py"
+      ],
+      "retrieved_symbols": [
+        "evaluate_query",
+        "compute_dcg",
+        "ColBERTLocalEmbedder",
+        "eval.benchmark_200_queries.evaluate_query",
+        "eval.benchmark_200_queries.compute_dcg"
+      ]
+    },
+    {
+      "qid": "NEG_22",
+      "category": "negative",
+      "query": "Show the Apache Airflow DAG defined for orchestrating code embedding and graph ingestion.",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 776.4442000006966,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "cli.py",
+        "cli.py",
+        "config.yaml",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "cmd_ingest",
+        "cmd_ask",
+        "graph_db",
+        "embedding"
+      ]
+    },
+    {
+      "qid": "NEG_23",
+      "category": "negative",
+      "query": "Where is the OpenTelemetry distributed tracing span exporter initialized?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 725.1765000000887,
+      "error": null,
+      "retrieved_files": [
+        "eval/run_eval.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "logger",
+        "jina_local",
+        "colbert_local",
+        "require_structured_evidence",
+        "log_level"
+      ]
+    },
+    {
+      "qid": "NEG_24",
+      "category": "negative",
+      "query": "Where is the SQLite disk caching layer configured for storing Qdrant vector payload blobs?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 13.596400000096764,
+      "error": null,
+      "retrieved_files": [
+        "src/vector_store.py"
+      ],
+      "retrieved_symbols": [
+        "payload",
+        "vector_store.VectorSearchResult.payload"
+      ]
+    },
+    {
+      "qid": "NEG_25",
+      "category": "negative",
+      "query": "How does the system calculate semantic code clone detection using AST tree edit distance (TED)?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 712.3062999999092,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "src/config.py",
+        "src/graph_store.py",
+        "src/ingest.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "semantic",
+        "semantic",
+        "add_hierarchy_edges",
+        "build_symbol_table",
+        "extract_call_sites"
+      ]
+    },
+    {
+      "qid": "NEG_26",
+      "category": "negative",
+      "query": "Where is the GraphQL mutation schema defined for querying symbols and call graphs?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 750.3868000003422,
+      "error": null,
+      "retrieved_files": [],
+      "retrieved_symbols": []
+    },
+    {
+      "qid": "NEG_27",
+      "category": "negative",
+      "query": "How are Java class files decompiled using CFR bytecode disassembler before AST extraction?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 713.6177000002135,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/ingest.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_chunks",
+        "class_to_chunks",
+        "build_symbol_table",
+        "extract_variables",
+        "chunker.extract_chunks"
+      ]
+    },
+    {
+      "qid": "NEG_28",
+      "category": "negative",
+      "query": "Where is the vLLM PagedAttention engine initialized for local generation serving?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 26.433299999553128,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "generation",
+        "generation",
+        "generation",
+        "config.generation",
+        "config.AppConfig.generation"
+      ]
+    },
+    {
+      "qid": "NEG_29",
+      "category": "negative",
+      "query": "How does the system prune dead code using static control-flow graph reachability analysis?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 717.6669000000402,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "main",
+        "eval.benchmark_100_queries.main"
+      ]
+    },
+    {
+      "qid": "NEG_30",
+      "category": "negative",
+      "query": "Where is the Docker Compose service definition for a three-node Elasticsearch cluster?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 13.791099999252765,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "node",
+        "node",
+        "node",
+        "parsing.ExtractedFunction.node",
+        "parsing.ExtractedClass.node"
+      ]
+    },
+    {
+      "qid": "NEG_31",
+      "category": "negative",
+      "query": "How are WebAssembly Wasm modules parsed and indexed into vector embeddings?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 709.5263000001069,
+      "error": null,
+      "retrieved_files": [
+        "tests/test_parsing.py",
+        "config.yaml",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/embedders.py"
+      ],
+      "retrieved_symbols": [
+        "parsed",
+        "embedding",
+        "build_embedding_text",
+        "variable_to_chunk",
+        "ColBERTLocalEmbedder"
+      ]
+    },
+    {
+      "qid": "NEG_32",
+      "category": "negative",
+      "query": "Where is the Ray cluster actor pool configured for distributed embedding inference?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 13.872499999706633,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "embedding",
+        "config.embedding",
+        "config.AppConfig.embedding"
+      ]
+    },
+    {
+      "qid": "NEG_33",
+      "category": "negative",
+      "query": "Where is the Cassandra CQL keyspace defined for chunk metadata persistence?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 734.9153000004662,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "chunking",
+        "vector_store",
+        "retrieved_chunk_ids",
+        "retrieved_chunk_ids",
+        "ChunkingConfig"
+      ]
+    },
+    {
+      "qid": "NEG_34",
+      "category": "negative",
+      "query": "Show the HuggingFace TGI text-generation-inference Docker container configuration.",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 359.71650000010413,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "chunking",
+        "generation",
+        "eval",
+        "embedding",
+        "retrieval"
+      ]
+    },
+    {
+      "qid": "NEG_35",
+      "category": "negative",
+      "query": "Where is the Memcached client connection configured for query caching?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 12.215699999615026,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "query",
+        "query",
+        "eval.benchmark_100_queries.QueryResultMetrics.query",
+        "eval.benchmark_200_queries.QueryResultMetrics.query"
+      ]
+    },
+    {
+      "qid": "NEG_36",
+      "category": "negative",
+      "query": "How does the system perform dynamic symbol resolution using Python sys.settrace hooks?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 725.1188000000184,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "eval/benchmark_100_queries.py",
+        "eval/mine_issues.py",
+        "eval/run_eval.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "resolution",
+        "retrieved_symbols",
+        "extract_symbol_references",
+        "logger",
+        "resolve_call"
+      ]
+    },
+    {
+      "qid": "NEG_37",
+      "category": "negative",
+      "query": "Where is the Kafka consumer topic listener for real-time git commit webhook events?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 722.0411999996941,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "cmd_ingest",
+        "cmd_chat",
+        "llm",
+        "retrieval",
+        "generation"
+      ]
+    },
+    {
+      "qid": "NEG_38",
+      "category": "negative",
+      "query": "How are C++ template specializations resolved in the tree-sitter AST parser?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 712.4731000003521,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_call_sites",
+        "extract_variables",
+        "extract_functions_and_classes",
+        "get_parser",
+        "parsing.extract_call_sites"
+      ]
+    },
+    {
+      "qid": "NEG_39",
+      "category": "negative",
+      "query": "Where is the DuckDB in-memory analytical query engine used for chunk statistics?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 12.920999999550986,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py"
+      ],
+      "retrieved_symbols": [
+        "query",
+        "query",
+        "eval.benchmark_100_queries.QueryResultMetrics.query",
+        "eval.benchmark_200_queries.QueryResultMetrics.query"
+      ]
+    },
+    {
+      "qid": "NEG_40",
+      "category": "negative",
+      "query": "How does the system implement SPLADE sparse vector expansion for code keywords?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 733.3704000002399,
+      "error": null,
+      "retrieved_files": [],
+      "retrieved_symbols": []
+    },
+    {
+      "qid": "EDGE_01",
+      "category": "edge_case",
+      "query": "How does dirs[:] = [d for d in dirs if d not in PRUNED_DIRS] prevent walking into virtual environments in discover_files in src/ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 744.8669000004884,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "cli.py",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "discover_files",
+        "cmd_ingest",
+        "project",
+        "include_parent_context",
+        "hierarchy_aware"
+      ]
+    },
+    {
+      "qid": "EDGE_02",
+      "category": "edge_case",
+      "query": "What happens when pick_best_guess encounters multiple candidates with the exact same confidence score in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 689.3792999999278,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/graph_store.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/fusion.py"
+      ],
+      "retrieved_symbols": [
+        "pick_best_guess",
+        "confidence",
+        "extract_candidates",
+        "symbol_hits",
+        "reciprocal_rank_fusion"
+      ]
+    },
+    {
+      "qid": "EDGE_03",
+      "category": "edge_case",
+      "query": "Where does GraphStore.add_call_edges_batch use MERGE on caller and callee nodes while setting r.confidence in src/graph_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 675.5862999998499,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "add_call_edges_batch",
+        "CallEdge",
+        "callee_id",
+        "caller_id",
+        "confidence"
+      ]
+    },
+    {
+      "qid": "EDGE_04",
+      "category": "edge_case",
+      "query": "How does build_symbol_table handle loading from ./data/chunks_cache.json when the cache file is valid vs corrupt in src/ingest.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 720.5425000001924,
+      "error": null,
+      "retrieved_files": [
+        "src/ingest.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "build_symbol_table",
+        "evaluate_query",
+        "ingest.build_symbol_table",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "EDGE_05",
+      "category": "edge_case",
+      "query": "Show me how src/embedders.py checks torch.cuda.is_available() before selecting 'cuda' or 'cpu'.",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 703.3632000002399,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "is_available",
+        "embedding",
+        "main",
+        "is_hit_at_1",
+        "is_hit_at_5"
+      ]
+    },
+    {
+      "qid": "EDGE_06",
+      "category": "edge_case",
+      "query": "What is the behavior of SymbolTable.resolve when given a sub-qualified symbol like GraphStore.setup_schema in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 750.3461999995125,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/generation/citation_validator.py",
+        "src/graph_store.py",
+        "src/ingest.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "resolve",
+        "_find_chunk_by_file_and_symbol",
+        "setup_schema",
+        "build_symbol_table",
+        "resolve_call"
+      ]
+    },
+    {
+      "qid": "EDGE_07",
+      "category": "edge_case",
+      "query": "How does validate_citations extract bracketed citations and resolve tail matches in src/generation/citation_validator.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 757.6245000000199,
+      "error": null,
+      "retrieved_files": [
+        "src/generation/citation_validator.py",
+        "src/config.py",
+        "src/config.py",
+        "src/generation/citation_validator.py",
+        "src/generation/citation_validator.py"
+      ],
+      "retrieved_symbols": [
+        "validate_citations",
+        "generation",
+        "generation",
+        "_find_chunk_by_file_and_symbol",
+        "EvidenceCheck"
+      ]
+    },
+    {
+      "qid": "EDGE_08",
+      "category": "edge_case",
+      "query": "What happens in Pipeline.ask if the cross-encoder reranker returns an empty list or raises an exception?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 732.52439999942,
+      "error": null,
+      "retrieved_files": [
+        "src/pipeline.py"
+      ],
+      "retrieved_symbols": [
+        "ask",
+        "pipeline.Pipeline.ask"
+      ]
+    },
+    {
+      "qid": "EDGE_09",
+      "category": "edge_case",
+      "query": "Where does context_assembler.py sort chunks by rerank_score and apply the token soft ceiling?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 737.1466999993572,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "eval/benchmark_100_queries.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "main",
+        "extract_chunks",
+        "_estimate_tokens",
+        "_find_caller_chunk"
+      ]
+    },
+    {
+      "qid": "EDGE_10",
+      "category": "edge_case",
+      "query": "How does extract_variable_usages in src/parsing.py detect both assignments and augmented assignments (+=, -=)?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 687.5997000006464,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_variable_usages",
+        "extract_variables",
+        "extract_local_type_map",
+        "VariableUsage",
+        "ExtractedVariable"
+      ]
+    },
+    {
+      "qid": "EDGE_11",
+      "category": "edge_case",
+      "query": "src/retrieval/fusion.py::reciprocal_rank_fusion",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 711.7878999997629,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "retrieval",
+        "evaluate_query",
+        "reciprocal_rank",
+        "ndcg_at_10",
+        "config.retrieval"
+      ]
+    },
+    {
+      "qid": "EDGE_12",
+      "category": "edge_case",
+      "query": "Find where confidence is passed from resolve_call into CallEdge in src/ingest.py.",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.09090909090909091,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 747.2171999997954,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/config.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "confidence",
+        "min_confidence_threshold",
+        "CallEdge",
+        "caller_id",
+        "resolution"
+      ]
+    },
+    {
+      "qid": "EDGE_13",
+      "category": "edge_case",
+      "query": "How does extract_functions_and_classes handle nested helper functions defined inside other methods in src/parsing.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 729.2981000000509,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/chunker.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "extract_functions_and_classes",
+        "extract_chunks",
+        "ExtractedFunction",
+        "_extract_base_classes",
+        "extract_call_sites"
+      ]
+    },
+    {
+      "qid": "EDGE_14",
+      "category": "edge_case",
+      "query": "What does VectorStore.search do when Qdrant returns a score below the similarity threshold in src/vector_store.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 704.8818999992363,
+      "error": null,
+      "retrieved_files": [
+        "src/vector_store.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "search",
+        "evaluate_query",
+        "reciprocal_rank",
+        "vector_store.VectorStore.search",
+        "eval.benchmark_100_queries.evaluate_query"
+      ]
+    },
+    {
+      "qid": "EDGE_15",
+      "category": "edge_case",
+      "query": "Where is the Ollama client timeout configured to 300 seconds to prevent read timeouts on large models in src/llm.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.1,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 725.3756999998586,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "llm",
+        "evaluate_query",
+        "latency_ms",
+        "GenerationLLMConfig",
+        "max_chunk_tokens"
+      ]
+    },
+    {
+      "qid": "EDGE_16",
+      "category": "edge_case",
+      "query": "Explain the difference between GraphStore.get_callers and GraphStore.get_blast_radius in src/graph_store.py.",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 680.114699999649,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "get_callers",
+        "evaluate_query",
+        "retrieved_symbols",
+        "ndcg_at_10",
+        "ndcg_at_5"
+      ]
+    },
+    {
+      "qid": "EDGE_17",
+      "category": "edge_case",
+      "query": "What happens when extract_candidates is called with a query containing no known symbols or file paths in src/retrieval/candidate_extraction.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 686.8418000003658,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/candidate_extraction.py",
+        "eval/benchmark_100_queries.py",
+        "src/config.py",
+        "src/generation/citation_validator.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "extract_candidates",
+        "query",
+        "retrieval",
+        "_find_chunk_by_file_and_symbol",
+        "resolve_call"
+      ]
+    },
+    {
+      "qid": "EDGE_18",
+      "category": "edge_case",
+      "query": "How does SymbolTable register class methods under both Class.method and method in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 682.2682000001805,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/config.py",
+        "src/ingest.py",
+        "src/parsing.py",
+        "src/retrieval/candidate_extraction.py"
+      ],
+      "retrieved_symbols": [
+        "register",
+        "method",
+        "build_symbol_table",
+        "methods",
+        "extract_candidates"
+      ]
+    },
+    {
+      "qid": "EDGE_19",
+      "category": "edge_case",
+      "query": "Where does Pipeline catch exceptions during retrieval channel execution in src/pipeline.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "mrr": 0.14285714285714285,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 690.7866000001377,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "cli.py",
+        "cli.py",
+        "src/config.py",
+        "src/pipeline.py"
+      ],
+      "retrieved_symbols": [
+        "retrieval",
+        "cmd_chat",
+        "cmd_ask",
+        "retrieval",
+        "logger"
+      ]
+    },
+    {
+      "qid": "EDGE_20",
+      "category": "edge_case",
+      "query": "How does route_query fall back to heuristic weights when router_llm is None or disabled in src/retrieval/router.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 690.977500000372,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/router.py",
+        "src/llm.py",
+        "src/llm.py",
+        "src/pipeline.py"
+      ],
+      "retrieved_symbols": [
+        "route_query",
+        "OpenRouterClient",
+        "create_router_llm",
+        "ask",
+        "retrieval.router.route_query"
+      ]
+    },
+    {
+      "qid": "EDGE_21",
+      "category": "edge_case",
+      "query": "C\u00f3mo funciona la b\u00fasqueda sem\u00e1ntica y vectorial en src/retrieval/semantic.py?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 689.3423000001349,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/config.py",
+        "src/embedders.py"
+      ],
+      "retrieved_symbols": [
+        "retrieval",
+        "compute_dcg",
+        "compute_dcg",
+        "retrieval",
+        "embed_query"
+      ]
+    },
+    {
+      "qid": "EDGE_22",
+      "category": "edge_case",
+      "query": "AST\u89e3\u6790\u4e0e\u7b26\u53f7\u8868\u63d0\u53d6\u5982\u4f55\u5b9e\u73b0\uff1f\u89c1 src/parsing.py",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 685.8653999997841,
+      "error": null,
+      "retrieved_files": [
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py",
+        "src/parsing.py"
+      ],
+      "retrieved_symbols": [
+        "ExtractedFunction",
+        "extract_functions_and_classes",
+        "extract_call_sites",
+        "_extract_signature",
+        "_parser"
+      ]
+    },
+    {
+      "qid": "EDGE_23",
+      "category": "edge_case",
+      "query": "MATCH (n) DETACH DELETE n; // DROP ALL TABLES;",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 689.6692999998777,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "clear_all",
+        "delete_file_subgraph",
+        "add_hierarchy_edges",
+        "get_class_methods",
+        "add_variable_edges_batch"
+      ]
+    },
+    {
+      "qid": "EDGE_24",
+      "category": "edge_case",
+      "query": "SELECT * FROM chunks WHERE id = '1' OR '1'='1' --",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 700.9251999998014,
+      "error": null,
+      "retrieved_files": [
+        "src/retrieval/context_assembler.py",
+        "cli.py"
+      ],
+      "retrieved_symbols": [
+        "chunks",
+        "cmd_chat",
+        "retrieval.context_assembler.AssembledContext.chunks",
+        "cli.cmd_chat"
+      ]
+    },
+    {
+      "qid": "EDGE_25",
+      "category": "edge_case",
+      "query": "<script>alert('xss')</script> in src/pipeline.py",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 673.7678999998025,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "eval/run_eval.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_ask",
+        "evaluate_single",
+        "artifact_type",
+        "raw_code",
+        "chunk_id"
+      ]
+    },
+    {
+      "qid": "EDGE_26",
+      "category": "edge_case",
+      "query": "{{ 7 * 7 }} ${7*7} in config.yaml",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 253.13479999931587,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "embedding",
+        "eval",
+        "chunking",
+        "llm",
+        "graph_db"
+      ]
+    },
+    {
+      "qid": "EDGE_27",
+      "category": "edge_case",
+      "query": "Where is non_existent_symbol_12345_xyz located?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 687.3393999994732,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "eval/mine_issues.py",
+        "src/retrieval/candidate_extraction.py",
+        "src/retrieval/lexical.py"
+      ],
+      "retrieved_symbols": [
+        "retrieved_symbols",
+        "retrieved_symbols",
+        "extract_symbol_references",
+        "extract_candidates",
+        "lexical_search"
+      ]
+    },
+    {
+      "qid": "EDGE_28",
+      "category": "edge_case",
+      "query": "../../../etc/passwd traversal attempt",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 697.1399000003657,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/config.py",
+        "src/ingest.py"
+      ],
+      "retrieved_symbols": [
+        "hierarchy_aware",
+        "password_env",
+        "lexical",
+        "path",
+        "discover_files"
+      ]
+    },
+    {
+      "qid": "EDGE_29",
+      "category": "edge_case",
+      "query": "C:\\Windows\\System32\\cmd.exe path check",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 688.3966000004875,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "cli.py",
+        "src/chunker.py",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "path",
+        "main",
+        "detect_artifact_type",
+        "include_tests",
+        "hierarchy_aware"
+      ]
+    },
+    {
+      "qid": "EDGE_30",
+      "category": "edge_case",
+      "query": "def foo(x: int = 1) -> None: pass",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": true,
+      "latency_ms": 680.0162999998065,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py",
+        "eval/benchmark_200_queries.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "error",
+        "error",
+        "docstring",
+        "signature",
+        "min_confidence_threshold"
+      ]
+    },
+    {
+      "qid": "EDGE_31",
+      "category": "edge_case",
+      "query": "src/graph_store.py:GraphStore.setup_schema",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 706.603399999949,
+      "error": null,
+      "retrieved_files": [
+        "src/graph_store.py",
+        "src/config.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "setup_schema",
+        "GraphDBConfig",
+        "__init__",
+        "add_inherits_edge",
+        "add_call_edge"
+      ]
+    },
+    {
+      "qid": "EDGE_32",
+      "category": "edge_case",
+      "query": "config.yaml retrieval.reranker.model_name and top_k",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.6934264036172708,
+      "correct_rejection": false,
+      "latency_ms": 704.9092999995992,
+      "error": null,
+      "retrieved_files": [
+        "src/config.py",
+        "config.yaml",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        "top_k",
+        "retrieval",
+        "llm",
+        "RetrievalConfig",
+        "RerankerConfig"
+      ]
+    },
+    {
+      "qid": "EDGE_33",
+      "category": "edge_case",
+      "query": ".env.example NEO4J_URI and QDRANT_PATH",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 1.0,
+      "correct_rejection": false,
+      "latency_ms": 738.7712999998257,
+      "error": null,
+      "retrieved_files": [
+        ".env.example",
+        ".env",
+        "config.yaml",
+        "src/config.py",
+        "src/config.py"
+      ],
+      "retrieved_symbols": [
+        ".env.example",
+        ".env",
+        "graph_db",
+        "GraphDBConfig",
+        "jina_local"
+      ]
+    },
+    {
+      "qid": "EDGE_34",
+      "category": "edge_case",
+      "query": "What are the requirements in requirements.txt for neo4j, qdrant-client, and tree-sitter?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 774.8083999995288,
+      "error": null,
+      "retrieved_files": [
+        ".env.example",
+        "config.yaml",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        ".env.example",
+        "graph_db",
+        "main",
+        ".env.config",
+        "config.graph_db"
+      ]
+    },
+    {
+      "qid": "EDGE_35",
+      "category": "edge_case",
+      "query": "How does README.md describe the architecture and quick start steps?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 725.4207000005408,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "cli.py",
+        "config.yaml",
+        "config.yaml"
+      ],
+      "retrieved_symbols": [
+        "cmd_ask",
+        "cmd_ingest",
+        "main",
+        "context_assembly",
+        "generation"
+      ]
+    },
+    {
+      "qid": "EDGE_36",
+      "category": "edge_case",
+      "query": "What tests are defined in tests/test_e2e_stress.py for checking Neo4j and Qdrant QPS?",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 727.360700000645,
+      "error": null,
+      "retrieved_files": [
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "main",
+        "eval.benchmark_100_queries.main"
+      ]
+    },
+    {
+      "qid": "EDGE_37",
+      "category": "edge_case",
+      "query": "How does chunker.py handle empty files with 0 bytes?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.6309297535714575,
+      "correct_rejection": false,
+      "latency_ms": 727.3930000001201,
+      "error": null,
+      "retrieved_files": [
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py",
+        "src/chunker.py"
+      ],
+      "retrieved_symbols": [
+        "_make_chunk_id",
+        "extract_chunks",
+        "CodeChunk",
+        "_estimate_tokens",
+        "function_to_chunk"
+      ]
+    },
+    {
+      "qid": "EDGE_38",
+      "category": "edge_case",
+      "query": "What happens in SymbolTable.register when registering duplicate symbols across different files in src/symbol_table.py?",
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 1.0,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.8772153153380493,
+      "correct_rejection": false,
+      "latency_ms": 746.4174000006096,
+      "error": null,
+      "retrieved_files": [
+        "src/symbol_table.py",
+        "src/generation/citation_validator.py",
+        "src/ingest.py",
+        "src/symbol_table.py",
+        "src/symbol_table.py"
+      ],
+      "retrieved_symbols": [
+        "register",
+        "_find_chunk_by_file_and_symbol",
+        "build_symbol_table",
+        "pick_best_guess",
+        "ResolutionResult"
+      ]
+    },
+    {
+      "qid": "EDGE_39",
+      "category": "edge_case",
+      "query": "How does GraphStore handle neo4j.exceptions.ServiceUnavailable when Neo4j is offline in src/graph_store.py?",
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "mrr": 0.5,
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.6934264036172708,
+      "correct_rejection": false,
+      "latency_ms": 733.7231999999858,
+      "error": null,
+      "retrieved_files": [
+        "config.yaml",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py",
+        "src/graph_store.py"
+      ],
+      "retrieved_symbols": [
+        "graph_db",
+        "is_available",
+        "_batch_run",
+        "_get_driver",
+        "close"
+      ]
+    },
+    {
+      "qid": "EDGE_40",
+      "category": "edge_case",
+      "query": "Explain how the entire question answering flow handles multi-threading or concurrent queries in src/pipeline.py.",
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "mrr": 0.0,
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "correct_rejection": false,
+      "latency_ms": 732.9433000004428,
+      "error": null,
+      "retrieved_files": [
+        "cli.py",
+        "cli.py",
+        "eval/benchmark_100_queries.py"
+      ],
+      "retrieved_symbols": [
+        "cmd_chat",
+        "cmd_ask",
+        "evaluate_query",
+        "cli.cmd_chat",
+        "cli.cmd_ask"
+      ]
+    }
+  ]
+}
